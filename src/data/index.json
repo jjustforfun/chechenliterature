@@ -15098,5 +15098,518 @@
       "ce"
     ],
     "date_added": "2026-11-27"
+  },
+  {
+    "id": "folk-tiizhamas-va-akhya-yinarg-yala-khan",
+    "type": "song",
+    "title": {
+      "ce": "Ва, ахьа йинарг яла хьан, везни дела…",
+      "ru": "О мать моя, горе тебе! (плач дочери)",
+      "en": "O mother of mine, grief to you! (the daughter's lament)",
+      "fr": "Ô ma mère, quel malheur ! (plainte de la fille)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала",
+      "нана"
+    ],
+    "text_preview": {
+      "ce": "Ва, ахьа йинарг яла хьан, везни дела…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-tiizhamas-aykhya-yinarg-loyla-khan",
+    "type": "song",
+    "title": {
+      "ce": "Айхьа йинарг лойла хьан…",
+      "ru": "Ты, что меня родила… (плач дочери)",
+      "en": "You who bore me… (the daughter's lament)",
+      "fr": "Toi qui m'as enfantée… (plainte de la fille)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала",
+      "нана"
+    ],
+    "text_preview": {
+      "ce": "Айхьа йинарг лойла хьан…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-tiizhamas-dada-khuna-yinarg-yala-khan",
+    "type": "song",
+    "title": {
+      "ce": "Дада-а, хьуна йинарг яла хьан!…",
+      "ru": "Отец мой, горе тебе! (плач дочери)",
+      "en": "Father of mine, grief to you! (the daughter's lament)",
+      "fr": "Ô mon père, quel malheur ! (plainte de la fille)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала",
+      "доьзал"
+    ],
+    "text_preview": {
+      "ce": "Дада-а, хьуна йинарг яла хьан!…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-tiizhamas-tserachu-das-nanas-zha-te-vakhana",
+    "type": "song",
+    "title": {
+      "ce": "ЦӀерачу дас-нанас жа тӀе вахана бохуш…",
+      "ru": "Пока родня была со стадом… (плач невестки)",
+      "en": "While my in-laws were with the flock… (the daughter-in-law's lament)",
+      "fr": "Pendant que ma belle-famille gardait le troupeau… (plainte de la bru)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала",
+      "доьзал"
+    ],
+    "text_preview": {
+      "ce": "ЦӀерачу дас-нанас жа тӀе вахана бохуш…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-tiizhamas-va-nanas-yinarg-genara-nek",
+    "type": "song",
+    "title": {
+      "ce": "Ва нанас йинарг яла хьан!…",
+      "ru": "Брат мой, ты в дальней стороне… (плач сестры)",
+      "en": "My brother, you are far away… (the sister's lament)",
+      "fr": "Mon frère, tu es au loin… (plainte de la sœur)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Ва нанас йинарг яла хьан!…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-tiizhamas-gaga-nanas-yinarg-yala-khan",
+    "type": "song",
+    "title": {
+      "ce": "Гага-а, нанас йинарг яла хьан,…",
+      "ru": "Гага-а, горе мне! (плач об матери)",
+      "en": "Gaga-a, grief is mine! (lament for the mother)",
+      "fr": "Gaga-a, quel chagrin ! (plainte pour la mère)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала",
+      "нана"
+    ],
+    "text_preview": {
+      "ce": "Гага-а, нанас йинарг яла хьан,…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-tiizhamas-bagara-mott-setseachu-khenakh",
+    "type": "song",
+    "title": {
+      "ce": "Нанас йинарг яла хьан, Хьан багара мотт сецначу хенахь…",
+      "ru": "Когда смолк твой светлый голос… (плач о матери)",
+      "en": "When your bright voice fell silent… (lament for the mother)",
+      "fr": "Quand ta claire voix s'est tue… (plainte pour la mère)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала",
+      "нана"
+    ],
+    "text_preview": {
+      "ce": "Нанас йинарг яла хьан, Хьан багара мотт сецначу хенахь…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-tiizhamas-kogara-dunna-korte-khyyzash",
+    "type": "song",
+    "title": {
+      "ce": "Нанас йинарг яла хьан, Когара дуьйна коьрте хьийзаш…",
+      "ru": "С головы до ног я в горе… (плач сестры)",
+      "en": "From head to toe I am in sorrow… (the sister's lament)",
+      "fr": "De la tête aux pieds je suis dans le chagrin… (plainte de la sœur)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Нанас йинарг яла хьан, Когара дуьйна коьрте хьийзаш…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-tiizhamas-va-kho-vina-khain-nana",
+    "type": "song",
+    "title": {
+      "ce": "Ва хьо вина хьайн нана яла хьан делаӀ…",
+      "ru": "О мать, не покидайте нас! (плач)",
+      "en": "O mother, do not leave us! (a lament)",
+      "fr": "Ô mère, ne nous abandonnez pas ! (plainte)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала",
+      "нана"
+    ],
+    "text_preview": {
+      "ce": "Ва хьо вина хьайн нана яла хьан делаӀ…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-work-khonka-khonka-karabe",
+    "type": "song",
+    "title": {
+      "ce": "Хьонка, хьонка, карабе…",
+      "ru": "Хьонка, хьонка (песня сбора лука)",
+      "en": "Khonka, khonka (onion-gathering song)",
+      "fr": "Khonka, khonka (chant de la cueillette de l'oignon)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "къинхьегам"
+    ],
+    "text_preview": {
+      "ce": "Хьонка, хьонка, карабе…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-work-guota-san-urd",
+    "type": "song",
+    "title": {
+      "ce": "Гуота, сан урд ахь ахалахъ кӀорга…",
+      "ru": "Гуота, сан урд (песня копки ямы под жернов)",
+      "en": "Guota, san urd (mill-pit digging song)",
+      "fr": "Guota, san urd (chant en creusant la fosse du moulin)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "къинхьегам"
+    ],
+    "text_preview": {
+      "ce": "Гуота, сан урд ахь ахалахъ кӀорга…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-work-chkhov-chkhov-chkhov",
+    "type": "song",
+    "title": {
+      "ce": "Чхьов, чхьов, чхьов…",
+      "ru": "Чхьов, чхьов, чхьов (песня косьбы)",
+      "en": "Chhov, chhov, chhov (mowing song)",
+      "fr": "Chhov, chhov, chhov (chant de fenaison)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "къинхьегам"
+    ],
+    "text_preview": {
+      "ce": "Чхьов, чхьов, чхьов…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-work-tsatsa-tsatsa-lastalakh",
+    "type": "song",
+    "title": {
+      "ce": "Цаца, цаца ласталахь…",
+      "ru": "Цаца, цаца — сбивай (песня при сбивании)",
+      "en": "Tsatsa, tsatsa, churn it (churning song)",
+      "fr": "Tsatsa, tsatsa, baratte (chant du barattage)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "къинхьегам"
+    ],
+    "text_preview": {
+      "ce": "Цаца, цаца ласталахь…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-adatty-poezia-kho-dala-vyitiyla",
+    "type": "song",
+    "title": {
+      "ce": "Хьо дала вуьтийла…",
+      "ru": "Да хранит тебя Бог (благопожелание жениху)",
+      "en": "May God preserve you (a blessing to the groom)",
+      "fr": "Que Dieu te garde (bénédiction au jeune époux)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "гӀиллакх"
+    ],
+    "text_preview": {
+      "ce": "Хьо дала вуьтийла…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-adatty-poezia-nuskal-doghu-la-la-la",
+    "type": "song",
+    "title": {
+      "ce": "Нускал догӀу, ла-ла-ла…",
+      "ru": "Невеста идёт, ла-ла-ла (песня свадебного ловзара)",
+      "en": "The bride is coming, la-la-la (wedding dance song)",
+      "fr": "La mariée s'avance, la-la-la (chant de noces)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "забаре"
+    ],
+    "text_preview": {
+      "ce": "Нускал догӀу, ла-ла-ла…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-govr-khovzon-yish",
+    "type": "song",
+    "title": {
+      "ce": "ХӀе воьду сир-дин бере…",
+      "ru": "Говр хьовзон йиш (песня при обводе коня)",
+      "en": "Khe voydu sir-din bere (song of circling the horse)",
+      "fr": "Khe voydu sir-din bere (chant du cheval qui tourne)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан"
+    ],
+    "text_preview": {
+      "ce": "ХӀе воьду сир-дин бере…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-sardam-shain-khasha-voghu-nek",
+    "type": "song",
+    "title": {
+      "ce": "Шайн хьаша вогӀу некъ…",
+      "ru": "Пусть дорога гостя будет пыльной (сардам-проклятие)",
+      "en": "May the guest's road be dusty (a sardam curse)",
+      "fr": "Que la route de l'hôte soit poussiéreuse (sardam, malédiction)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Шайн хьаша вогӀу некъ…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-sardam-yolayala-enash-doylla",
+    "type": "song",
+    "title": {
+      "ce": "Йолаяла энаш доьлла…",
+      "ru": "Дала бале лоцийла хьо (сардам-проклятие)",
+      "en": "May God send you loss (a sardam curse)",
+      "fr": "Que Dieu t'envoie la perte (sardam, malédiction)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Йолаяла энаш доьлла…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-sardam-as-tsa-bina-bokham",
+    "type": "song",
+    "title": {
+      "ce": "Ас ца бина бохам хуьйла хьуна…",
+      "ru": "Чтоб тебе было то, чего я не делала (сардам-проклятие)",
+      "en": "May what I did not do befall you (a sardam curse)",
+      "fr": "Que ce que je n'ai pas fait te survienne (sardam, malédiction)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Ас ца бина бохам хуьйла хьуна…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-sardam-shinari-diynakh-shi-loyla",
+    "type": "song",
+    "title": {
+      "ce": "Шинари дийнахь - шиъ лойла хьан…",
+      "ru": "Два дня — два тебе… (сардам-проклятие)",
+      "en": "Two days — two to you… (a sardam curse)",
+      "fr": "Deux jours — deux à toi… (sardam, malédiction)"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Шинари дийнахь - шиъ лойла хьан…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-vado-vezar-kho",
+    "type": "song",
+    "title": {
+      "ce": "Вадо везар хӀо",
+      "ru": "Вадо везар хо (илли в исполнении Мекки Межиевой)",
+      "en": "Vado Vezar Kho",
+      "fr": "Vado Vezar Kho"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "даймохк"
+    ],
+    "text_preview": {
+      "ce": "Вадо везар хӀо"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
+  },
+  {
+    "id": "folk-san-khomenig",
+    "type": "song",
+    "title": {
+      "ce": "Сан хьомениг",
+      "ru": "Мой милый",
+      "en": "My dear one",
+      "fr": "Mon bien-aimé"
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Сан хьомениг"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-11-29"
   }
 ]
