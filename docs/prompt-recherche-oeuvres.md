@@ -2,7 +2,7 @@
 
 > À lire **avant chaque recherche de nouvelles œuvres** à ajouter au portail.
 > Complète `README.md`, `docs/prompt-palotchka.md` et les rapports `docs/ajout-*.md`.
-> Dernière mise à jour : 2026-11-29 (lot folklore chants — cf. `docs/ajout-folklore-chants-2026-11-29.md` ; **674 œuvres**).
+> Dernière mise à jour : 2026-12-06 (3 poèmes et 2 chants — cf. `docs/ajout-poemes-chants-2026-12-06.md` ; **679 œuvres**).
 
 Vous êtes un agent IA chargé de **trouver de vraies œuvres littéraires tchétchènes**
 (poèmes, chants/иллеш, prose) déjà publiées en ligne, et de les ajouter au catalogue
@@ -108,7 +108,7 @@ Le texte utilise `1`/`I` comme palotchka ; vers balisés `<p>`. **Source la plus
 | `c488.htm` | Забаре эшарш | ✅ № 1–8 (2026-11-25) |
 | `c493.htm` | Хелхаран эшарш | 🔶 № 1, 3, 10, 13 (2026-11-25), № 2, 14, 18, 21, 23 (lot 4). № 16 « XIe, месаш » : substituts latins ambigus (à relire sur l'imprimé) ; № 17, 25, 26 fragmentaires. **Au catalogue lot 4 : № 11, 15, 26** (`folk-khelkharan-kora-dulkhal-kor`, `folk-khelkharan-khovshiyn-dovlal`, `folk-khelkharan-tohal-tarash`). **Restent à vérifier : № 4–9, 12, 19, 20, 22, 24, 25** filtrés doublons (№ 11, 15, 22, 24, 26 déjà ; № 12 `folk-khelkharan-eshar-kain-basar`, № 22 `folk-khelkharan-eshar-bakkhiichu-nakha`…) (courts, souvent des distiques à refrain « ла-ла-ла »). |
 | `c457.htm` | Ӏер-дахаран хьокъехь эшарш | 🔶 № 1, 15 (2026-11-25), № 2, 7, 8, 13, 16 (lot 3). Relu intégralement le lot 4 : № 3 reprend le refrain de № 7 ; restent **№ 4, 5, 6, 9, 10, 11, 12, 14, 17–34** (longues complaintes de la fille sans frère / de la mère — comparer à № 15 « Нанна » avant ajout). |
-| `c471.htm` | Безаман эшарш (chants d'amour) | 🔶 **Au catalogue : № 1, 2, 6, 7, 8, 13** (2026-11-11) **+ № 3, 22, 29** (lot 4). Restent **№ 4, 5, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 27, 28, 30–37** (longues complaintes où alternent les couplets de la fille et de la mère ; comparer à `folk-ier-dakharan-eshar-nanna`). |
+| `c471.htm` | Безаман эшарш (chants d'amour) | 🔶 Au catalogue : № 1, 2, 6, 7, 8, 13 (2026-11-11), № 3, 22, 29 (lot 4), **№ 9 et 11 (2026-12-06)**. Restent à vérifier : № 4, 5, 10, 12, 14–21, 23–28, 30–37 (comparer aux chants déjà présents). |
 | `c20.htm` | Къинхьегаман эшарш (chants de travail) | ✅ **Épuisée le 2026-11-29** : au catalogue № 1–2 (réunis), № 3, 4, 6–9, 12–15, 17–19, 21–26, 28, 30–31 + « Къинхьегамах лаьцна эшарш » № 1–5. Écartés le 2026-11-29 : № 5 (variante de № 4), № 10–11 (fragments de 2 vers), № 16, 20, 27 (variantes de № 18, 17, 26). |
 | `c141.htm` | Берийн фольклор (берийн / аганан / берийн эшарш) | 🔶 № 1, 3, 4, 5 (аганан эшарш), № 3, 4 (берийн эшарш), comptines XXXI № 3 (lot 6) et № 6 (2026-11-11), questions-réponses XXXIII № 2 (2026-11-11). **Autres numéros à vérifier** ; distinguer les comptines autonomes des formules de jeu. |
 | `c36.htm` | Сардамаш (imprécations rituelles) | ✅ **Épuisée le 2026-11-29** : au catalogue № 7 (lot 4) + **№ 8, 10, 11, 12** (2026-11-29). Écartés : № 1, 3, 4 (formules d'une ligne) ; № 5, 6, 9, 13, 14 anecdotes en prose encadrant les formules. |
@@ -193,6 +193,7 @@ Site russe de littérature tchétchène ; texte intégral des poèmes (souvent *
 
 ### 4.5 Стихи.ру / Проза.ру
 Sites de poésie amateur ; sources de poèmes **en tchétchène** d'auteurs contemporains.
+- Le 2026-12-06, trois poèmes de [Лёма Ибрагимов](https://stihi.ru/2010/10/19/2657) ajoutés : «Сан къам», «ДогӀа догӀуш», «ПетӀа». «Лаам» était déjà au catalogue ; le reste de la page n'a pas été entièrement dépouillé (voir rapport du lot).
 - Utilisé 2026-11-10 (Вахит Хаджимурадов, Заурбек Хамерзаев, Исхан Матагов, Марем Нохчиева,
   Хасаин Идрисов, Фариза Цалдаева).
 - Recherche efficace : `site:stihi.ru нохчийн мотт`, `site:stihi.ru Даймохк`, etc.
