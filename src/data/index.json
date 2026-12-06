@@ -15611,5 +15611,117 @@
       "ce"
     ],
     "date_added": "2026-11-29"
+  },
+  {
+    "id": "ibragimov-san-kam",
+    "type": "poem",
+    "title": {
+      "ce": "Сан къам",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Лёма Ибрагимов",
+    "tags": [
+      "лирика",
+      "къам"
+    ],
+    "text_preview": {
+      "ce": "Синойн дуьхьа марха кхобуш, / Дилхан дуьхьа латта охуш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-06"
+  },
+  {
+    "id": "ibragimov-dogha-doghush",
+    "type": "poem",
+    "title": {
+      "ce": "ДогӀа догӀуш",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Лёма Ибрагимов",
+    "tags": [
+      "лирика",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "ДогӀа догӀуш, вайн синош аналле леста, / Ткъа кийра уьншерийн гӀайгӀанаш кхерста."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-06"
+  },
+  {
+    "id": "ibragimov-peta",
+    "type": "poem",
+    "title": {
+      "ce": "ПетӀа",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Лёма Ибрагимов",
+    "tags": [
+      "лирика",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Орцадала! Орцадала! / Охьара – Чермойн лам тӀе кхаччалц."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-06"
+  },
+  {
+    "id": "folk-bezaman-eshar-shovdan-yistekh",
+    "type": "song",
+    "title": {
+      "ce": "Со йогӀура сарахь хитӀа…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Со йогӀура сарахь хитӀа, / Хьо хьоьжура соьга шовдан йистехь,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-06"
+  },
+  {
+    "id": "folk-bezaman-eshar-kho-zhima-volu-dela",
+    "type": "song",
+    "title": {
+      "ce": "Хьо жима волу дела…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Хьо жима волу дела, / Со жима йолу дела,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-06"
   }
 ]
