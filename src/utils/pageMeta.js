@@ -1,4 +1,6 @@
-export const SITE_URL = 'https://noxchiindosh.vercel.app';
+import { normalizeSiteUrl } from './siteUrl.js';
+
+export const SITE_URL = normalizeSiteUrl(import.meta.env?.VITE_SITE_URL);
 
 /**
  * Builds a document title like "Нана — Шайхи Арсанукаев — Нохчийн дош".
@@ -39,8 +41,12 @@ export function setPageTitle(title) {
 }
 
 function upsertMeta(attrName, attrValue, content) {
-  if (typeof document === 'undefined' || !content) return;
+  if (typeof document === 'undefined') return;
   let el = document.head.querySelector(`meta[${attrName}="${attrValue}"]`);
+  if (!content) {
+    el?.remove();
+    return;
+  }
   if (!el) {
     el = document.createElement('meta');
     el.setAttribute(attrName, attrValue);
@@ -99,7 +105,7 @@ export function setPageMeta({
     upsertMeta('property', 'og:title', title);
     upsertMeta('name', 'twitter:title', title);
   }
-  if (description) {
+  if (description || canonicalPath === null) {
     const cleanDesc = truncateDescription(description);
     upsertMeta('name', 'description', cleanDesc);
     upsertMeta('property', 'og:description', cleanDesc);
@@ -114,8 +120,6 @@ export function setPageMeta({
 
   const canonicalUrl = canonicalPath === null ? null : buildCanonicalUrl(canonicalPath || '/');
   upsertCanonical(canonicalUrl);
-  if (canonicalUrl) {
-    upsertMeta('property', 'og:url', canonicalUrl);
-  }
+  upsertMeta('property', 'og:url', canonicalUrl);
   upsertJsonLd(jsonLd);
 }

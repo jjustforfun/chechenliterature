@@ -100,29 +100,27 @@
   cursor: pointer;
 }
 
-.header__mobile-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+.header__mobile-content::backdrop {
   background-color: rgba(0, 0, 0, 0.5);
-  z-index: var(--z-modal);
-  display: flex;
-  justify-content: flex-end;
 }
 
 .header__mobile-content {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  border: 0;
+  max-height: none;
   background-color: var(--color-bg-elevated);
-  width: 85%;
-  max-width: 320px;
-  min-width: 280px;
+  color: var(--color-text-primary);
+  width: min(100vw, clamp(280px, 85vw, 320px));
   height: 100%;
   padding: var(--space-8) var(--space-5);
+  box-shadow: var(--shadow-lg);
+}
+
+.header__mobile-content[open] {
   display: flex;
   flex-direction: column;
-  position: relative;
-  box-shadow: var(--shadow-lg);
 }
 
 .header__mobile-close {

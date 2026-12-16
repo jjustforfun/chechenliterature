@@ -118,3 +118,7 @@
 .search-bar__sort-select:focus {
   border-color: var(--color-accent);
 }
+
+.search-bar__tags > [inert] {
+  visibility: hidden;
+}

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { WORK_TYPES } from '@/catalogConfig';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslation } from '@/hooks/useTranslation';
 import { CONTENT_LANGUAGES } from '@/utils/contentLanguage';
@@ -41,14 +42,23 @@ const SearchBar = ({
   const [tagsOverflow, setTagsOverflow] = useState(false);
   const selectedContentLanguage = contentLanguage || language;
 
-  useEffect(() => {
-    if (showAllTags) return;
-    const el = tagsRef.current;
-    if (el) {
-      const overflows = el.scrollHeight > el.clientHeight + 1;
-      setTagsOverflow((prev) => (prev === overflows ? prev : overflows));
-    }
-  }, [allTags, showAllTags]);
+  useLayoutEffect(() => {
+    const panel = tagsRef.current;
+    if (!panel) return undefined;
+    const measure = () => {
+      const bottom = panel.getBoundingClientRect().bottom + 1;
+      const tags = Array.from(panel.children);
+      const clipped = tags.map(
+        (tag) => !showAllTags && tag.getBoundingClientRect().bottom > bottom
+      );
+      tags.forEach((tag, index) => tag.toggleAttribute('inert', clipped[index]));
+      setTagsOverflow(clipped.some(Boolean));
+    };
+    measure();
+    const observer = new window.ResizeObserver(measure);
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [allTags, showAllTags, filters.tags]);
 
   const handleTypeChange = (type) => {
     setFilters((prev) => ({ ...prev, type }));
@@ -64,12 +74,13 @@ const SearchBar = ({
     });
   };
 
-  const types = ['all', 'poem', 'song', 'prose'];
+  const types = ['all', ...WORK_TYPES];
   const showTagsToggle = tagsOverflow || showAllTags;
 
   return (
     <div className="search-bar">
       <Input
+        aria-label={t('search_placeholder')}
         icon={<SearchIcon />}
         placeholder={t('search_placeholder')}
         value={query}
@@ -84,6 +95,7 @@ const SearchBar = ({
                 key={type}
                 type="button"
                 className={`search-bar__type-btn ${filters.type === type ? 'active' : ''}`}
+                aria-pressed={filters.type === type}
                 onClick={() => handleTypeChange(type)}
               >
                 {t(
@@ -127,6 +139,9 @@ const SearchBar = ({
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
           >
+            {(query.trim() || sortBy === 'relevance') && (
+              <option value="relevance">{t('sort_relevance')}</option>
+            )}
             <option value="date">{t('sort_by_date')}</option>
             <option value="language">{t('sort_by_language')}</option>
             <option value="alphabetical">{t('sort_alphabetical')}</option>
@@ -134,6 +149,14 @@ const SearchBar = ({
           </select>
         </div>
       </div>
+
+      {filters.tags.length > 0 && (
+        <div className="search-bar__tags search-bar__tags--expanded">
+          {filters.tags.map((tag) => (
+            <Tag key={tag} label={tag} active onClick={() => handleTagToggle(tag)} />
+          ))}
+        </div>
+      )}
 
       {allTags.length > 0 && (
         <div className="search-bar__tags-panel">
@@ -154,14 +177,16 @@ const SearchBar = ({
             ref={tagsRef}
             className={`search-bar__tags ${showAllTags ? 'search-bar__tags--expanded' : ''}`}
           >
-            {allTags.map((tag) => (
-              <Tag
-                key={tag}
-                label={tag}
-                active={filters.tags?.includes(tag)}
-                onClick={() => handleTagToggle(tag)}
-              />
-            ))}
+            {allTags
+              .filter((tag) => !filters.tags.includes(tag))
+              .map((tag) => (
+                <Tag
+                  key={tag}
+                  label={tag}
+                  active={filters.tags?.includes(tag)}
+                  onClick={() => handleTagToggle(tag)}
+                />
+              ))}
           </div>
         </div>
       )}

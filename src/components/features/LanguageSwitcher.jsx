@@ -1,4 +1,5 @@
 import { useLanguage } from '@/context/LanguageContext';
+import { useTranslation } from '@/hooks/useTranslation';
 import './LanguageSwitcher.css';
 
 import nokhchiychoFlag from '@/assets/flags/nokhchiycho.svg';
@@ -13,29 +14,24 @@ const FLAGS = {
   fr: franceFlag,
 };
 
-const LABELS = {
-  ce: 'CE',
-  ru: 'RU',
-  en: 'EN',
-  fr: 'FR',
-};
-
 const LanguageSwitcher = () => {
   const { language, setLanguage, languages } = useLanguage();
 
-  const availableLangs = languages || ['ce', 'ru', 'en', 'fr'];
+  const { t } = useTranslation();
 
   return (
     <div className="language-switcher">
-      {availableLangs.map((lang) => (
+      {languages.map((lang) => (
         <button
           key={lang}
           type="button"
           className={`lang-btn ${language === lang ? 'lang-btn--active' : ''}`}
+          aria-pressed={language === lang}
+          aria-label={t(`language_${lang}`)}
           onClick={() => setLanguage(lang)}
         >
-          <img src={FLAGS[lang]} alt={lang} className="lang-flag" />
-          <span className="lang-label">{LABELS[lang]}</span>
+          <img src={FLAGS[lang]} alt="" className="lang-flag" />
+          <span className="lang-label">{lang.toUpperCase()}</span>
         </button>
       ))}
     </div>

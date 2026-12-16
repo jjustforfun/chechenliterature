@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -14,7 +14,9 @@ const Header = () => {
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const closeMenu = () => setIsMenuOpen(false);
+  const menuRef = useRef(null);
+
+  const closeMenu = () => menuRef.current?.close();
 
   const handleRandomWork = () => {
     closeMenu();
@@ -25,15 +27,6 @@ const Header = () => {
     const displayLang = getPreferredContentLanguage(randomWork, language);
     navigate(`/${randomWork.type}/${randomWork.id}?lang=${displayLang}`);
   };
-
-  useEffect(() => {
-    if (!isMenuOpen) return;
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') closeMenu();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [isMenuOpen]);
 
   return (
     <header className="header">
@@ -85,7 +78,10 @@ const Header = () => {
           <button
             type="button"
             className="header__hamburger"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            onClick={() => {
+              menuRef.current.showModal();
+              setIsMenuOpen(true);
+            }}
             aria-label={isMenuOpen ? t('menu_close') : t('menu_open')}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
@@ -106,63 +102,59 @@ const Header = () => {
         </div>
       </div>
 
-      {isMenuOpen && (
-        <div className="header__mobile-overlay" onClick={closeMenu}>
-          <div
-            className="header__mobile-content"
-            id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t('site_title')}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <nav className="header__mobile-nav">
-              <NavLink to="/" end onClick={closeMenu}>
-                {t('nav_home')}
-              </NavLink>
-              <NavLink to="/category/poem" onClick={closeMenu}>
-                {t('nav_poems')}
-              </NavLink>
-              <NavLink to="/category/song" onClick={closeMenu}>
-                {t('nav_songs')}
-              </NavLink>
-              <NavLink to="/category/prose" onClick={closeMenu}>
-                {t('nav_prose')}
-              </NavLink>
-              <NavLink to="/authors" onClick={closeMenu}>
-                {t('nav_authors')}
-              </NavLink>
-              <button type="button" className="header__mobile-random" onClick={handleRandomWork}>
-                {t('random_work')}
-              </button>
-            </nav>
-            <div className="header__mobile-actions">
-              <LanguageSwitcher />
-              <div className="header__mobile-theme">
-                <ThemeToggle />
-              </div>
-            </div>
-            <button
-              type="button"
-              className="header__mobile-close"
-              onClick={closeMenu}
-              aria-label={t('menu_close')}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
+      <dialog
+        ref={menuRef}
+        closedby="any"
+        id="mobile-menu"
+        className="header__mobile-content"
+        aria-label={t('site_title')}
+        onClose={() => setIsMenuOpen(false)}
+      >
+        <nav className="header__mobile-nav">
+          <NavLink to="/" end onClick={closeMenu}>
+            {t('nav_home')}
+          </NavLink>
+          <NavLink to="/category/poem" onClick={closeMenu}>
+            {t('nav_poems')}
+          </NavLink>
+          <NavLink to="/category/song" onClick={closeMenu}>
+            {t('nav_songs')}
+          </NavLink>
+          <NavLink to="/category/prose" onClick={closeMenu}>
+            {t('nav_prose')}
+          </NavLink>
+          <NavLink to="/authors" onClick={closeMenu}>
+            {t('nav_authors')}
+          </NavLink>
+          <button type="button" className="header__mobile-random" onClick={handleRandomWork}>
+            {t('random_work')}
+          </button>
+        </nav>
+        <div className="header__mobile-actions">
+          <LanguageSwitcher />
+          <div className="header__mobile-theme">
+            <ThemeToggle />
           </div>
         </div>
-      )}
+        <button
+          type="button"
+          className="header__mobile-close"
+          onClick={closeMenu}
+          aria-label={t('menu_close')}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </dialog>
     </header>
   );
 };

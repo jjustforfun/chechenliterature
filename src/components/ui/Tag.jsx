@@ -1,25 +1,20 @@
+import { Link } from 'react-router-dom';
 import './Tag.css';
 
-const Tag = ({ label, active = false, onClick }) => {
-  const handleKeyDown = (e) => {
-    if (!onClick) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      onClick(e);
-    }
-  };
-
-  return (
-    <span
-      className={`tag ${active ? 'tag--active' : ''} ${onClick ? 'tag--clickable' : ''}`}
-      onClick={onClick}
-      onKeyDown={onClick ? handleKeyDown : undefined}
-      role={onClick ? 'button' : 'presentation'}
-      tabIndex={onClick ? 0 : undefined}
-    >
-      {label}
-    </span>
-  );
-};
-
-export default Tag;
+export default function Tag({ label, active = false, onClick, to }) {
+  const className = `tag${active ? ' tag--active' : ''}${onClick || to ? ' tag--clickable' : ''}`;
+  if (to)
+    return (
+      <Link className={className} to={to}>
+        {label}
+      </Link>
+    );
+  if (onClick) {
+    return (
+      <button type="button" className={className} aria-pressed={active} onClick={onClick}>
+        {label}
+      </button>
+    );
+  }
+  return <span className={className}>{label}</span>;
+}

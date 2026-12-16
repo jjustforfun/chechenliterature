@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { catalogWorks, loadFullWorks } from './catalog.js';
+import { catalogWorks, loadWork } from './catalog.js';
 
 describe('catalogWorks (lightweight, index-only)', () => {
   it('exposes all indexed works with derived author names', () => {
@@ -11,14 +11,15 @@ describe('catalogWorks (lightweight, index-only)', () => {
   });
 });
 
-describe('loadFullWorks (lazy full texts)', () => {
-  it('loads every full record and indexes by id', async () => {
-    const { fullWorks, fullWorksById } = await loadFullWorks();
-    expect(fullWorks.length).toBe(catalogWorks.length);
-    expect(fullWorksById.get('nana').text.ce).toMatch(/Нана/);
+describe('loadWork', () => {
+  it('charges le texte du genre attendu et réutilise le résultat', async () => {
+    const [first, second] = await Promise.all([loadWork('poem', 'nana'), loadWork('poem', 'nana')]);
+    expect(first.text.ce).toMatch(/Нана/);
+    expect(second).toBe(first);
   });
-  it('returns the cached instance on subsequent calls', async () => {
-    const first = await loadFullWorks();
-    expect(await loadFullWorks()).toBe(first);
+
+  it('ignore les mauvais genres et les identifiants absents', async () => {
+    expect(await loadWork('song', 'nana')).toBeNull();
+    expect(await loadWork('poem', 'inexistant')).toBeNull();
   });
 });

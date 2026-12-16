@@ -93,3 +93,48 @@ describe('createSearchIndex', () => {
     expect(hits).toContain('b');
   });
 });
+
+describe('visible card ordering in the multilingual catalog', () => {
+  const ranked = [
+    {
+      id: 'a',
+      available_languages: ['ru'],
+      title: { en: 'Zulu' },
+      author: 'Ben',
+      date_added: '2021-01-01',
+    },
+    {
+      id: 'b',
+      available_languages: ['ce'],
+      title: { ce: 'Alpha', fr: 'Zut' },
+      author: 'Chris',
+      date_added: '2022-01-01',
+    },
+    {
+      id: 'c',
+      available_languages: ['fr'],
+      title: { fr: 'Bravo' },
+      author: 'Anne',
+      date_added: '2023-01-01',
+    },
+  ];
+
+  it.each([
+    ['relevance', 'abc'],
+    ['date', 'cba'],
+    ['alphabetical', 'bca'],
+    ['author', 'cab'],
+    ['language', 'bac'],
+  ])('uses %s order even with a missing title translation', (order, ids) => {
+    expect(
+      sortWorks(ranked, order, 'all', 'fr')
+        .map((work) => work.id)
+        .join('')
+    ).toBe(ids);
+  });
+
+  it('uses the displayed title to break ties within one language', () => {
+    const french = ranked.map((work) => ({ ...work, available_languages: ['fr'] }));
+    expect(sortWorks(french, 'language', 'fr').map((work) => work.id)).toEqual(['c', 'a', 'b']);
+  });
+});

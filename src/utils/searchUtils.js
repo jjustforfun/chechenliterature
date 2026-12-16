@@ -1,5 +1,10 @@
+import { getTranslatedField } from './getTranslatedField';
 import Fuse from 'fuse.js';
-import { getAvailableContentLanguages, hasContentInLanguage } from './contentLanguage';
+import {
+  CONTENT_LANGUAGES,
+  getPreferredContentLanguage,
+  hasContentInLanguage,
+} from './contentLanguage';
 import { getAuthorName } from './authorName';
 
 /**
@@ -9,18 +14,12 @@ import { getAuthorName } from './authorName';
  */
 export const FUSE_OPTIONS = {
   keys: [
-    { name: 'title.ce', weight: 2.0 },
-    { name: 'title.ru', weight: 2.0 },
-    { name: 'title.en', weight: 2.0 },
-    { name: 'title.fr', weight: 2.0 },
+    ...CONTENT_LANGUAGES.map((language) => ({ name: `title.${language}`, weight: 2 })),
     { name: 'author', weight: 1.5 },
     { name: 'author_en', weight: 1.5 },
     { name: 'author_fr', weight: 1.5 },
     { name: 'tags', weight: 1.0 },
-    { name: 'text_preview.ce', weight: 0.5 },
-    { name: 'text_preview.ru', weight: 0.5 },
-    { name: 'text_preview.en', weight: 0.5 },
-    { name: 'text_preview.fr', weight: 0.5 },
+    ...CONTENT_LANGUAGES.map((language) => ({ name: `text_preview.${language}`, weight: 0.5 })),
   ],
   threshold: 0.4, // Allows fuzzy matching with typos
   includeScore: true,
@@ -76,51 +75,30 @@ export function filterByTags(works, selectedTags) {
 /**
  * Sorts works by the given criteria.
  * @param {Array} works
- * @param {string} sortBy - 'alphabetical' | 'author' | 'date' | 'language'
- * @param {string} lang - Current language for title sorting
+ * @param {'relevance'|'alphabetical'|'author'|'date'|'language'} sortBy
+ * @param {string} lang - Selected content language or 'all'
+ * @param {string} interfaceLang - Language of the interface
  */
-export function sortWorks(works, sortBy, lang = 'ce') {
-  const sorted = [...works];
-  switch (sortBy) {
-    case 'alphabetical':
-      return sorted.sort((a, b) => {
-        const titleA = a.title?.[lang] || a.title?.ce || '';
-        const titleB = b.title?.[lang] || b.title?.ce || '';
-        return titleA.localeCompare(titleB);
-      });
-    case 'author':
-      return sorted.sort((a, b) => {
-        const authorA = getAuthorName(a.author, lang) || '';
-        const authorB = getAuthorName(b.author, lang) || '';
-        return authorA.localeCompare(authorB);
-      });
-    case 'language': {
-      const languageOrder = ['ce', 'ru', 'en', 'fr'];
-      const getTextLanguage = (work) => {
-        const availableLanguages = getAvailableContentLanguages(work);
-        if (lang !== 'all' && availableLanguages.includes(lang)) return lang;
-        return availableLanguages[0] || '';
-      };
-
-      return sorted.sort((a, b) => {
-        const languageA = getTextLanguage(a);
-        const languageB = getTextLanguage(b);
-        const languageDifference =
-          languageOrder.indexOf(languageA) - languageOrder.indexOf(languageB);
-
-        if (languageDifference !== 0) return languageDifference;
-
-        const titleLanguage = lang === 'all' ? languageA : lang;
-        const titleA = a.title?.[titleLanguage] || a.title?.ce || '';
-        const titleB = b.title?.[titleLanguage] || b.title?.ce || '';
-        return titleA.localeCompare(titleB);
-      });
-    }
-    case 'date':
-      return sorted.sort((a, b) => new Date(b.date_added || 0) - new Date(a.date_added || 0));
-    default:
-      return sorted;
+export function sortWorks(works, sortBy, lang = 'ce', interfaceLang = lang) {
+  if (sortBy === 'date') {
+    return [...works].sort((a, b) => new Date(b.date_added || 0) - new Date(a.date_added || 0));
   }
+  if (!['alphabetical', 'language', 'author'].includes(sortBy)) return [...works];
+
+  const locale = CONTENT_LANGUAGES.includes(interfaceLang) ? interfaceLang : undefined;
+  const collator = new Intl.Collator(locale);
+  // Resolve the displayed field once per card, including fallback translations.
+  const entries = works.map((work) => {
+    if (sortBy === 'author') {
+      return { work, group: 0, label: getAuthorName(work.author, locale) || '' };
+    }
+    const language = getPreferredContentLanguage(work, lang);
+    const group = sortBy === 'language' ? CONTENT_LANGUAGES.indexOf(language) : 0;
+    const label = getTranslatedField(work, 'title', language).text;
+    return { work, group, label };
+  });
+  entries.sort((a, b) => a.group - b.group || collator.compare(a.label, b.label));
+  return entries.map(({ work }) => work);
 }
 
 /**

@@ -5,7 +5,7 @@ import { getAuthorName } from '@/utils/authorName';
  * Lightweight catalog: index.json is self-sufficient (titles, previews and
  * available_languages are frozen at generation time by generate-index).
  * Full texts (poems/songs/prose.json, ~1 Mo) are NOT bundled here — they are
- * lazy-loaded on demand by loadFullWorks() for work-detail pages.
+ * lazy-loaded by genre for work-detail pages.
  */
 export const catalogWorks = indexData.map((catalogWork) => ({
   ...catalogWork,
@@ -15,30 +15,29 @@ export const catalogWorks = indexData.map((catalogWork) => ({
   author_fr: getAuthorName(catalogWork.author, 'fr'),
 }));
 
-/**
- * Loads the full literary texts (code-split chunks, fetched once and cached).
- * Use on detail pages; catalog pages only need `catalogWorks`.
- */
-let cache = null;
-let pendingPromise = null;
+const catalogById = new Map(catalogWorks.map((work) => [work.id, work]));
 
-export async function loadFullWorks() {
-  if (cache) return cache;
-  if (!pendingPromise) {
-    pendingPromise = Promise.all([
-      import('./poems.json').then((module) => module.default),
-      import('./songs.json').then((module) => module.default),
-      import('./prose.json').then((module) => module.default),
-    ])
-      .then(([poems, songs, prose]) => {
-        const fullWorks = [...poems, ...songs, ...prose];
-        cache = { fullWorks, fullWorksById: new Map(fullWorks.map((work) => [work.id, work])) };
-        return cache;
-      })
+export function findCatalogWork(id) {
+  return catalogById.get(id);
+}
+
+const loaders = {
+  poem: () => import('./poems.json'),
+  song: () => import('./songs.json'),
+  prose: () => import('./prose.json'),
+};
+const collections = new Map();
+
+export async function loadWork(type, id) {
+  if (findCatalogWork(id)?.type !== type || !Object.hasOwn(loaders, type)) return null;
+  if (!collections.has(type)) {
+    const pending = loaders[type]()
+      .then(({ default: works }) => new Map(works.map((work) => [work.id, work])))
       .catch((error) => {
-        pendingPromise = null;
+        collections.delete(type);
         throw error;
       });
+    collections.set(type, pending);
   }
-  return pendingPromise;
+  return (await collections.get(type)).get(id) || null;
 }

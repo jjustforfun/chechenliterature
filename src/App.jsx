@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { ThemeProvider } from '@/context/ThemeContext';
+import { useTranslation } from '@/hooks/useTranslation';
 import Header from '@/components/features/Header';
 import Footer from '@/components/features/Footer';
 import Home from '@/pages/Home';
@@ -17,10 +18,11 @@ export default function App() {
   return (
     <LanguageProvider>
       <ThemeProvider>
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <BrowserRouter>
           <ScrollToTop />
+          <SkipLink />
           <Header />
-          <main className="container">
+          <main className="container" id="main-content" tabIndex={-1}>
             <ErrorBoundary>
               <Routes>
                 <Route path="/" element={<Home />} />
@@ -38,5 +40,14 @@ export default function App() {
         </BrowserRouter>
       </ThemeProvider>
     </LanguageProvider>
+  );
+}
+
+function SkipLink() {
+  const { t } = useTranslation();
+  return (
+    <a className="skip-link" href="#main-content">
+      {t('skip_to_content')}
+    </a>
   );
 }

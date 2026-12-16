@@ -1,118 +1,82 @@
-import { useEffect, useMemo, useState } from 'react';
-import { useParams, Link, useSearchParams, useNavigate } from 'react-router-dom';
+import { catalogTagPath } from '@/utils/catalogTagPath';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import {
+  useParams,
+  Link,
+  Navigate,
+  useSearchParams,
+  useNavigate,
+  useLocation,
+} from 'react-router-dom';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslation } from '@/hooks/useTranslation';
-import { getFieldInLanguage, getTranslatedField } from '@/utils/getTranslatedField';
+import { useWorkTranslation } from '@/hooks/useWorkTranslation';
 import {
   CONTENT_LANGUAGES,
-  getAvailableContentLanguages,
   getLanguageLabelKey,
   hasContentInLanguage,
 } from '@/utils/contentLanguage';
 import { findSimilarWorks } from '@/utils/searchUtils';
-import { getAuthorName, getWorkAuthor, isNamedAuthor } from '@/utils/authorName';
-import { buildCanonicalUrl, buildPageTitle, setPageMeta } from '@/utils/pageMeta';
-import { readStorage, writeStorage } from '@/utils/storage';
+import { getWorkAuthor, isNamedAuthor } from '@/utils/authorName';
+import { FONT_SCALES, useReadingPreferences } from '@/hooks/useReadingPreferences';
+import { useWork } from '@/hooks/useWork';
+import { useWorkMetadata } from '@/hooks/useWorkMetadata';
+import WorkText from '@/components/features/WorkText';
+import { shareLink } from '@/utils/shareLink';
 import { isSafeHttpUrl } from '@/utils/urlValidation';
 import SimilarWorks from '@/components/features/SimilarWorks';
 import Tag from '@/components/ui/Tag';
 import Button from '@/components/ui/Button';
-import { catalogWorks, loadFullWorks } from '@/data/catalog';
+import { catalogWorks, findCatalogWork } from '@/data/catalog';
 import './PoemDetail.css';
-
-const FONT_SCALES = [0.9, 1, 1.15, 1.3];
-const DEFAULT_SCALE_INDEX = 1;
-
-function getInitialScaleIndex() {
-  const raw = readStorage('reading_font_scale');
-  if (raw === null || raw === '') return DEFAULT_SCALE_INDEX;
-  const saved = Number(raw);
-  if (Number.isInteger(saved) && saved >= 0 && saved < FONT_SCALES.length) {
-    return saved;
-  }
-  return DEFAULT_SCALE_INDEX;
-}
-
-function renderLiteraryText(text, type) {
-  if (!text) return null;
-  const blocks = text.split(/\n{2,}/);
-  const blockClass = type === 'prose' ? 'poem-detail__paragraph' : 'poem-detail__stanza';
-  return blocks.map((block, i) => (
-    <p key={i} className={blockClass}>
-      {block}
-    </p>
-  ));
-}
 
 export default function PoemDetail() {
   const { id } = useParams();
+  const { pathname, search, hash } = useLocation();
+  const entry = findCatalogWork(id);
+  const genre = pathname.split('/')[1];
+  if (entry && entry.type !== genre) {
+    return <Navigate to={{ pathname: `/${entry.type}/${entry.id}`, search, hash }} replace />;
+  }
+  return <WorkDetail key={`${genre}/${id}`} id={id} genre={genre} />;
+}
+
+function WorkDetail({ id, genre }) {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { pathname, hash } = useLocation();
   const { language } = useLanguage();
   const { t } = useTranslation();
   const requestedContentLanguage = searchParams.get('lang');
-  const initialContentLanguage = CONTENT_LANGUAGES.includes(requestedContentLanguage)
+  const contentLanguage = CONTENT_LANGUAGES.includes(requestedContentLanguage)
     ? requestedContentLanguage
     : language;
-  const [contentLanguage, setContentLanguage] = useState(initialContentLanguage);
+  const selectContentLanguage = (lang) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('lang', lang);
+    navigate({ pathname, search: next.toString(), hash }, { preventScrollReset: true });
+    if (selectedTranslationLang === lang) setSelectedTranslationLang(null);
+  };
   const [translationMode, setTranslationMode] = useState('none'); // 'none' | 'parallel' | 'below'
   const [selectedTranslationLang, setSelectedTranslationLang] = useState(null);
-  const [fontScaleIndex, setFontScaleIndex] = useState(getInitialScaleIndex);
+  const { fontScaleIndex, updateFontScale } = useReadingPreferences();
   const [shareState, setShareState] = useState('idle'); // 'idle' | 'shared' | 'copied'
-  // Full texts are lazy-loaded (code-split) so catalog pages stay light.
-  const [work, setWork] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [loadError, setLoadError] = useState(false);
-  const [retryCount, setRetryCount] = useState(0);
+  const { work, isLoading, loadError } = useWork(genre, id);
 
-  useEffect(() => {
-    let alive = true;
-    setIsLoading(true);
-    setLoadError(false);
-    loadFullWorks()
-      .then(({ fullWorksById }) => {
-        if (!alive) return;
-        setWork(fullWorksById.get(id) || null);
-        setIsLoading(false);
-      })
-      .catch(() => {
-        if (!alive) return;
-        setWork(null);
-        setLoadError(true);
-        setIsLoading(false);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [id, retryCount]);
+  useLayoutEffect(() => {
+    if (!isLoading && !loadError) document.getElementById('static-content')?.remove();
+  }, [isLoading, loadError]);
 
-  const availableLanguages = useMemo(() => getAvailableContentLanguages(work), [work]);
-  const activeText = getFieldInLanguage(work, 'text', contentLanguage);
-  const titleLanguage = activeText.text
-    ? contentLanguage
-    : availableLanguages[0] || contentLanguage;
-  const title = getFieldInLanguage(work, 'title', titleLanguage);
-  const displayTitle = title.text ? title : getTranslatedField(work, 'title', titleLanguage);
-
-  const otherLanguages = useMemo(
-    () => availableLanguages.filter((lang) => lang !== contentLanguage),
-    [availableLanguages, contentLanguage]
-  );
-
-  const translationLanguage = useMemo(() => {
-    if (selectedTranslationLang && otherLanguages.includes(selectedTranslationLang)) {
-      return selectedTranslationLang;
-    }
-    if (otherLanguages.includes(language)) return language;
-    return otherLanguages[0] || null;
-  }, [selectedTranslationLang, otherLanguages, language]);
-
-  const translationText = translationLanguage
-    ? getFieldInLanguage(work, 'text', translationLanguage)
-    : { text: '', isFallback: false, language: null };
-  const translationTitle = translationLanguage
-    ? getFieldInLanguage(work, 'title', translationLanguage)
-    : { text: '' };
+  const {
+    availableLanguages,
+    activeText,
+    titleLanguage,
+    displayTitle,
+    otherLanguages,
+    translationLanguage,
+    translationText,
+    translationTitle,
+  } = useWorkTranslation(work, contentLanguage, language, selectedTranslationLang);
 
   const similarWorks = useMemo(() => {
     if (!work) return [];
@@ -122,121 +86,26 @@ export default function PoemDetail() {
     return findSimilarWorks(work, languageWorks);
   }, [work, language]);
 
-  useEffect(() => {
-    setContentLanguage(initialContentLanguage);
-    setTranslationMode('none');
-    setSelectedTranslationLang(null);
-    setShareState('idle');
-  }, [id, language, requestedContentLanguage]);
-
-  const updateFontScale = (nextIndex) => {
-    const clamped = Math.max(0, Math.min(FONT_SCALES.length - 1, nextIndex));
-    setFontScaleIndex(clamped);
-    writeStorage('reading_font_scale', clamped);
-  };
+  useEffect(() => setShareState('idle'), [id, contentLanguage]);
 
   const handleShare = async () => {
-    const url = window.location.href;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: document.title, url });
-        setShareState('shared');
-      } catch {
-        // Partage annulé par l'utilisateur : on ne change rien.
-      }
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setShareState('copied');
-    } catch {
-      // Presse-papiers indisponible : on ne change rien.
-    }
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', contentLanguage);
+    setShareState(await shareLink(navigator, url.href, document.title));
   };
 
-  const displayTitleText = displayTitle.text;
-  const activeBodyText = activeText.text;
-  useEffect(() => {
-    if (isLoading) {
-      setPageMeta({ title: t('site_title') });
-    } else if (loadError) {
-      setPageMeta({
-        title: buildPageTitle([t('load_error_title')], t('site_title')),
-        canonicalPath: null,
-        robots: 'noindex, nofollow',
-        jsonLd: null,
-      });
-    } else if (!work) {
-      setPageMeta({
-        title: buildPageTitle([t('page_not_found')], t('site_title')),
-        canonicalPath: null,
-        robots: 'noindex, nofollow',
-        jsonLd: null,
-      });
-    } else {
-      const workAuthor = getWorkAuthor(work, language);
-      const canonicalPath = `/${work.type}/${work.id}`;
-      const canonicalUrl = buildCanonicalUrl(canonicalPath);
-      const previewObj = work.text_preview || {};
-      const preview =
-        previewObj[contentLanguage] ||
-        previewObj[titleLanguage] ||
-        previewObj.ce ||
-        previewObj.ru ||
-        activeBodyText;
-      const schemaType =
-        work.type === 'song'
-          ? 'MusicComposition'
-          : work.type === 'prose'
-            ? 'ShortStory'
-            : 'CreativeWork';
-      const altAuthors = Array.from(
-        new Set(
-          [work.author, getAuthorName(work.author, 'en'), getAuthorName(work.author, 'fr')].filter(
-            Boolean
-          )
-        )
-      );
-      setPageMeta({
-        title: buildPageTitle([displayTitleText, workAuthor], t('site_title')),
-        description: `${displayTitleText} — ${workAuthor}. ${preview || ''}`,
-        canonicalPath,
-        ogType: 'article',
-        jsonLd: {
-          '@context': 'https://schema.org',
-          '@type': schemaType,
-          name: displayTitleText,
-          url: canonicalUrl,
-          inLanguage: availableLanguages,
-          author: {
-            '@type': isNamedAuthor(work.author) ? 'Person' : 'Organization',
-            name: workAuthor,
-            alternateName: altAuthors.filter((n) => n !== workAuthor),
-          },
-          ...(work.year_written ? { dateCreated: String(work.year_written) } : {}),
-          ...(work.date_added ? { datePublished: work.date_added } : {}),
-          ...(work.tags?.length ? { keywords: work.tags.join(', ') } : {}),
-          isPartOf: {
-            '@type': 'WebSite',
-            name: t('site_title'),
-            url: buildCanonicalUrl('/'),
-          },
-        },
-      });
-    }
-  }, [
+  useWorkMetadata({
     work,
     isLoading,
     loadError,
-    id,
     language,
     contentLanguage,
     titleLanguage,
-    displayTitleText,
-    activeBodyText,
+    displayTitleText: displayTitle.text,
+    activeBodyText: activeText.text,
     availableLanguages,
     t,
-  ]);
+  });
 
   if (isLoading) {
     return (
@@ -251,7 +120,7 @@ export default function PoemDetail() {
       <div className="poem-detail poem-detail--error" role="alert">
         <h1>{t('load_error_title')}</h1>
         <div className="poem-detail__error-actions">
-          <Button type="button" variant="secondary" onClick={() => setRetryCount((c) => c + 1)}>
+          <Button type="button" variant="secondary" onClick={() => window.location.reload()}>
             {t('retry')}
           </Button>
           <Link to="/" className="btn btn--primary btn--md">
@@ -318,7 +187,9 @@ export default function PoemDetail() {
               ? t('filter_songs')
               : t('filter_prose')}
         </span>
-        <h1 className="poem-detail__title">{displayTitle.text}</h1>
+        <h1 className="poem-detail__title" lang={displayTitle.language}>
+          {displayTitle.text}
+        </h1>
         <span className="poem-detail__content-language">
           {t('content_language_label')}: {t(getLanguageLabelKey(titleLanguage))}
         </span>
@@ -366,12 +237,8 @@ export default function PoemDetail() {
                 key={lang}
                 type="button"
                 className={`poem-detail__lang-pill${lang === contentLanguage ? ' active' : ''}`}
-                onClick={() => {
-                  setContentLanguage(lang);
-                  if (selectedTranslationLang === lang) {
-                    setSelectedTranslationLang(null);
-                  }
-                }}
+                aria-pressed={lang === contentLanguage}
+                onClick={() => selectContentLanguage(lang)}
               >
                 {t(getLanguageLabelKey(lang))}
               </button>
@@ -380,23 +247,21 @@ export default function PoemDetail() {
         )}
 
         <Button variant="secondary" size="sm" onClick={handleShare}>
-          {shareState === 'idle'
-            ? t('share')
-            : shareState === 'copied'
-              ? `✓ ${t('link_copied')}`
-              : `✓ ${t('share')}`}
+          {shareState === 'copied'
+            ? `✓ ${t('link_copied')}`
+            : shareState === 'shared'
+              ? `✓ ${t('share')}`
+              : t('share')}
         </Button>
       </div>
+
+      {shareState === 'error' && <p role="status">{t('share_error')}</p>}
 
       {/* Tags */}
       {work.tags?.length > 0 && (
         <div className="poem-detail__tags">
           {work.tags.map((tag) => (
-            <Tag
-              key={tag}
-              label={tag}
-              onClick={() => navigate(`/?tag=${encodeURIComponent(tag)}`)}
-            />
+            <Tag key={tag} label={tag} to={catalogTagPath(tag)} />
           ))}
         </div>
       )}
@@ -405,6 +270,7 @@ export default function PoemDetail() {
       {activeText.text && translationText.text && (
         <div className="poem-detail__translation-controls">
           <Button
+            aria-pressed={translationMode === 'parallel'}
             variant={translationMode === 'parallel' ? 'primary' : 'secondary'}
             size="sm"
             onClick={() => setTranslationMode(translationMode === 'parallel' ? 'none' : 'parallel')}
@@ -412,6 +278,7 @@ export default function PoemDetail() {
             ⇄ {t('parallel_view')} ({t(getLanguageLabelKey(translationLanguage))})
           </Button>
           <Button
+            aria-pressed={translationMode === 'below'}
             variant={translationMode === 'below' ? 'primary' : 'secondary'}
             size="sm"
             onClick={() => setTranslationMode(translationMode === 'below' ? 'none' : 'below')}
@@ -447,7 +314,9 @@ export default function PoemDetail() {
                     {t(getLanguageLabelKey(contentLanguage))}
                   </span>
                   {displayTitle.text && (
-                    <h2 className="poem-detail__parallel-title">{displayTitle.text}</h2>
+                    <h2 className="poem-detail__parallel-title" lang={displayTitle.language}>
+                      {displayTitle.text}
+                    </h2>
                   )}
                 </div>
                 <div
@@ -455,7 +324,11 @@ export default function PoemDetail() {
                     work.type === 'prose' ? ' poem-detail__text-content--prose' : ''
                   }`}
                 >
-                  {renderLiteraryText(activeText.text, work.type)}
+                  <WorkText
+                    text={activeText.text}
+                    language={activeText.language}
+                    genre={work.type}
+                  />
                 </div>
               </div>
 
@@ -465,7 +338,9 @@ export default function PoemDetail() {
                     {t(getLanguageLabelKey(translationLanguage))}
                   </span>
                   {translationTitle.text && (
-                    <h2 className="poem-detail__parallel-title">{translationTitle.text}</h2>
+                    <h2 className="poem-detail__parallel-title" lang={translationTitle.language}>
+                      {translationTitle.text}
+                    </h2>
                   )}
                 </div>
                 <div
@@ -473,7 +348,11 @@ export default function PoemDetail() {
                     work.type === 'prose' ? ' poem-detail__translation-text--prose' : ''
                   }`}
                 >
-                  {renderLiteraryText(translationText.text, work.type)}
+                  <WorkText
+                    text={translationText.text}
+                    language={translationText.language}
+                    genre={work.type}
+                  />
                 </div>
               </div>
             </div>
@@ -483,7 +362,7 @@ export default function PoemDetail() {
                 work.type === 'prose' ? ' poem-detail__text-content--prose' : ''
               }`}
             >
-              {renderLiteraryText(activeText.text, work.type)}
+              <WorkText text={activeText.text} language={activeText.language} genre={work.type} />
             </div>
           )
         ) : (
@@ -498,7 +377,7 @@ export default function PoemDetail() {
                     variant="secondary"
                     size="sm"
                     onClick={() => {
-                      setContentLanguage(availableLanguage);
+                      selectContentLanguage(availableLanguage);
                       setTranslationMode('none');
                     }}
                   >
@@ -515,14 +394,20 @@ export default function PoemDetail() {
       {activeText.text && translationText.text && translationMode === 'below' && (
         <div className="poem-detail__translation animate-fade-in">
           {translationTitle.text && (
-            <h2 className="poem-detail__translation-heading">{translationTitle.text}</h2>
+            <h2 className="poem-detail__translation-heading" lang={translationTitle.language}>
+              {translationTitle.text}
+            </h2>
           )}
           <div
             className={`poem-detail__translation-text${
               work.type === 'prose' ? ' poem-detail__translation-text--prose' : ''
             }`}
           >
-            {renderLiteraryText(translationText.text, work.type)}
+            <WorkText
+              text={translationText.text}
+              language={translationText.language}
+              genre={work.type}
+            />
           </div>
         </div>
       )}

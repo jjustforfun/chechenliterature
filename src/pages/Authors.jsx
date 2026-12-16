@@ -105,6 +105,7 @@ export default function Authors() {
       <section className="authors__controls">
         <div className="authors__search">
           <Input
+            aria-label={t('search_placeholder')}
             icon={<SearchIcon />}
             placeholder={t('search_placeholder')}
             value={query}

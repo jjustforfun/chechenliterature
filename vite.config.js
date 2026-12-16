@@ -1,16 +1,13 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import path from 'path';
+import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
+  test: { include: ['src/**/*.test.{js,jsx}', 'scripts/**/*.test.mjs'] },
   plugins: [react()],
-  server: {
-    host: '0.0.0.0',
-    allowedHosts: true,
-  },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
 });

@@ -1,4 +1,6 @@
-export const CONTENT_LANGUAGES = ['ce', 'ru', 'en', 'fr'];
+import { LANGUAGES } from '../catalogConfig.js';
+
+export const CONTENT_LANGUAGES = LANGUAGES;
 
 const isPresent = (value) =>
   typeof value === 'string' ? value.trim().length > 0 : value !== null && value !== undefined;

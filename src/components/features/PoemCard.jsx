@@ -1,7 +1,8 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { catalogTagPath } from '@/utils/catalogTagPath';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTranslation } from '@/hooks/useTranslation';
-import { getFieldInLanguage, getTranslatedField } from '@/utils/getTranslatedField';
+import { getTranslatedField } from '@/utils/getTranslatedField';
 import { getPreferredContentLanguage } from '@/utils/contentLanguage';
 import { getWorkAuthor } from '@/utils/authorName';
 import Tag from '../ui/Tag';
@@ -10,29 +11,16 @@ import './PoemCard.css';
 const PoemCard = ({ work, contentLanguage }) => {
   const { language } = useLanguage();
   const { t } = useTranslation();
-  const navigate = useNavigate();
 
   if (!work) return null;
 
   const selectedContentLanguage = contentLanguage || language;
   const displayLanguage = getPreferredContentLanguage(work, selectedContentLanguage);
-  const exactTitle = getFieldInLanguage(work, 'title', displayLanguage);
-  const exactPreview = getFieldInLanguage(work, 'text_preview', displayLanguage);
-  const titleField = exactTitle.text
-    ? exactTitle
-    : getTranslatedField(work, 'title', displayLanguage);
-  const previewField = exactPreview.text
-    ? exactPreview
-    : getTranslatedField(work, 'text_preview', displayLanguage);
+  const titleField = getTranslatedField(work, 'title', displayLanguage);
+  const previewField = getTranslatedField(work, 'text_preview', displayLanguage);
   const showLanguageBadge = selectedContentLanguage === 'all' || displayLanguage !== language;
   const authorName = getWorkAuthor(work, language);
   const detailPath = `/${work.type}/${work.id}?lang=${displayLanguage}`;
-
-  const handleTagClick = (e, tag) => {
-    e.preventDefault();
-    e.stopPropagation();
-    navigate(`/?tag=${encodeURIComponent(tag)}`);
-  };
 
   return (
     <article className="poem-card">
@@ -41,7 +29,7 @@ const PoemCard = ({ work, contentLanguage }) => {
       </div>
       <div className="poem-card__title-row">
         <h3 className="poem-card__title">
-          <Link to={detailPath} className="poem-card__link">
+          <Link to={detailPath} className="poem-card__link" lang={titleField.language}>
             {titleField.text}
           </Link>
         </h3>
@@ -52,12 +40,14 @@ const PoemCard = ({ work, contentLanguage }) => {
         )}
       </div>
       <p className="poem-card__author">{authorName}</p>
-      <p className="poem-card__preview">{previewField.text}</p>
+      <p className="poem-card__preview" lang={previewField.language}>
+        {previewField.text}
+      </p>
 
       {work.tags && work.tags.length > 0 && (
         <div className="poem-card__tags">
           {work.tags.map((tag) => (
-            <Tag key={tag} label={tag} onClick={(e) => handleTagClick(e, tag)} />
+            <Tag key={tag} label={tag} to={catalogTagPath(tag)} />
           ))}
         </div>
       )}

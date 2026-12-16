@@ -13,10 +13,12 @@
 - CSS Custom Properties (тёмная/светлая тема)
 - Локальные шрифты Inter + Noto Serif (woff2, без внешних CDN)
 
-## Запуск
+## Développement
+
+Utilisez Node.js 24 LTS (version dans `.nvmrc`). Python 3 sert au contrôle éditorial.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -29,18 +31,26 @@ npm run build
 npm run preview
 ```
 
-## Contrôles qualité (P1)
+## Contrôles qualité
 
 ```bash
-npm run validate-data   # cohérence index.json ↔ poems/songs/prose.json
-npm run lint            # ESLint (JS/JSX + scripts)
-npm run format:check    # Prettier (check) / npm run format (write)
-npm run test            # Vitest (utils + intégrité données + locales)
-npm run check           # validate-data + lint + test
+npm run check:index      # Schéma des œuvres et index dérivé, en lecture seule
+npm run check            # Validation des données, lint et tests Vitest
+npm run format:check
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
+python3 scripts/verify_data.py       # Diagnostic éditorial strict
+python3 scripts/verify_data.py --ci  # Contrôle appliqué dans GitHub Actions
+npm run build
+npm run check:seo
+npm exec -- playwright install chromium
+npm run test:e2e
 ```
 
-La CI GitHub Actions (`.github/workflows/ci.yml`) lance `validate-data`,
-`lint`, `test` et `build` à chaque push sur `main` et chaque PR.
+La CI exécute ces vérifications à chaque pull request et à chaque push sur `main`, avec le mode Python `--ci`.
+Le diagnostic strict renvoie actuellement le code 1 pour [trois passages en relecture](docs/relecture-mokhmad-mamakaev.md).
+En CI, ces trois occurrences précises produisent des avertissements. Toute autre erreur du contrôle reste bloquante.
+Le build et la suite Playwright se lancent séparément. Relancez le build après une modification avant de lancer Playwright.
+La procédure de reconstruction, de diagnostic et de restauration figure dans le [guide de maintenance](docs/maintenance.md).
 
 ## Как добавить новое произведение
 
@@ -56,7 +66,7 @@ La CI GitHub Actions (`.github/workflows/ci.yml`) lance `validate-data`,
 {
   "id": "unique-slug",
   "type": "poem",
-  "title": { "ce": "Цlе", "ru": "Название", "en": null, "fr": null },
+  "title": { "ce": "ЦӀе", "ru": "Название", "en": null, "fr": null },
   "author": "Имя автора",
   "author_years": "1930–2012",
   "year_written": null,
@@ -69,9 +79,10 @@ La CI GitHub Actions (`.github/workflows/ci.yml`) lance `validate-data`,
 }
 ```
 
-3. Régénérez le catalogue léger (source unique = fichiers full) puis validez :
+3. Vérifiez les changements prévus, régénérez le catalogue puis validez les données.
 
 ```bash
+npm run generate-index -- --dry-run
 npm run generate-index
 npm run validate-data
 ```
@@ -79,8 +90,8 @@ npm run validate-data
 > `src/data/index.json` n'est plus édité à la main : il est généré depuis
 > `poems.json` / `songs.json` / `prose.json` (ordre existant conservé, nouvelles
 > œuvres ajoutées à la fin). `npm run build` lance aussi `validate-data`.
-> Les entrées d'index sans texte plein sont archivées dans
-> `src/data/pending-restore.json` en attente de restauration.
+> Si la simulation signale des fiches orphelines, vérifiez les sources avant de continuer.
+> La régénération retire ces fiches de l’index sans les archiver automatiquement.
 
 ## Author name transliteration (EN / FR)
 
@@ -117,22 +128,25 @@ English or French (`author_en` / `author_fr` derived in `src/data/catalog.js`).
 
 1. Создайте файл `src/locales/xx.json` (скопируйте `en.json` как шаблон)
 2. Переведите все строки
-3. Добавьте код языка в массив `LANGUAGES` в `src/context/LanguageContext.jsx`
+3. Добавьте код языка в массив `LANGUAGES` в `src/catalogConfig.js`
 4. Импортируйте файл в `src/hooks/useTranslation.js`
 5. Добавьте флаг в `src/assets/flags/` и обновите `LanguageSwitcher.jsx`
 
-## Деплой на GitHub Pages
+## Hébergement
 
-1. В `vite.config.js` установите `base: '/repository-name/'`
-2. Запустите `npm run build`
-3. Содержимое папки `dist/` задеплойте на GitHub Pages
+Le site utilise Vercel avec les règles de `vercel.json`.
+Un autre hébergeur doit servir les pages pré-rendues en accès direct, proposer un
+repli pour les routes de l’application et appliquer les en-têtes HTTP appropriés.
+Pour un déploiement sous un sous-répertoire, validez également les chemins du
+routeur et des ressources statiques.
 
 ## Sitemap et SEO
 
-- Adresse du site : <https://noxchiindosh.vercel.app/>. Elle est déclarée dans
-  `package.json` (`homepage`) et recopiée dans `public/robots.txt`,
-  `public/llms.txt` et en tête de ce README : si le domaine change, mettez-les
-  à jour ensemble.
+- `package.json` (`homepage`) fournit le domaine par défaut aux scripts et à
+  l’application. Les fichiers sources `robots.txt` et `llms.txt` mentionnent
+  aussi le domaine public. Mettez ces mentions à jour lors d’un changement de domaine.
+  `VITE_SITE_URL=https://example.com npm run build` permet un build de test cohérent.
+  Exécutez le contrôle SEO avec la même valeur de `VITE_SITE_URL`.
 - Chaque page définit son `document.title` (`src/utils/pageMeta.js`) : œuvre —
   auteur — site, section — site, 404 — site.
 - `public/robots.txt` est committé et annonce l'URL absolue du sitemap.

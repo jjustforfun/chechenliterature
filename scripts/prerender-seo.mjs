@@ -10,13 +10,15 @@
  *
  * Every route receives exact `<title>`, `<meta name="description">`,
  * `<link rel="canonical">`, OpenGraph, Twitter Card, Schema.org JSON-LD, and
- * full semantic HTML inside `<div id="root">` for search engines and AI
- * crawlers that do not execute JavaScript. React 18 `createRoot` mounts
- * seamlessly over `<div id="root">` for interactive visitors.
+ * full semantic HTML alongside the React mount point for readers and crawlers.
  */
+import { LANGUAGES as LANGS } from '../src/catalogConfig.js';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { PUBLIC_SITE_URL } from '../src/utils/siteUrl.js';
+import { buildCanonicalUrl, truncateDescription } from '../src/utils/pageMeta.js';
+import { resolveSiteUrl } from './site-url.mjs';
 import { getAuthorName, isNamedAuthor } from '../src/utils/authorName.js';
 import { isSafeAuthorSegment, isSafeHttpUrl, isValidWorkId } from '../src/utils/urlValidation.js';
 
@@ -25,19 +27,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'src/data');
 const DIST_DIR = path.join(ROOT, 'dist');
 
-const LANGS = ['ce', 'ru', 'en', 'fr'];
-const { homepage } = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf-8'));
-const SITE_URL_ARG = '--site-url=';
-const siteUrlArg = process.argv.find((a) => a.startsWith(SITE_URL_ARG));
-const siteUrl = (siteUrlArg ? siteUrlArg.slice(SITE_URL_ARG.length) : homepage || '').replace(
-  /\/$/,
-  ''
-);
-
-if (!/^https?:\/\//.test(siteUrl)) {
-  console.error('Missing valid "homepage" in package.json or --site-url');
-  process.exit(1);
-}
+const siteUrl = resolveSiteUrl();
 
 const loadJson = (name) => JSON.parse(readFileSync(path.join(DATA_DIR, name), 'utf-8'));
 const poems = loadJson('poems.json');
@@ -58,14 +48,6 @@ function escapeHtml(str) {
 
 function escapeJsonLd(obj) {
   return JSON.stringify(obj).replace(/</g, '\\u003c');
-}
-
-function truncate(str, max = 155) {
-  const clean = String(str || '')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (!clean || clean.length <= max) return clean;
-  return `${clean.slice(0, max - 1).trimEnd()}…`;
 }
 
 function isPresent(v) {
@@ -90,7 +72,7 @@ function writeRouteHtml(relPath, htmlContent) {
 
 function renderPageHtml({ lang = 'ce', title, description, canonicalUrl, ogType, jsonLd, body }) {
   const safeTitle = escapeHtml(title);
-  const safeDesc = escapeHtml(truncate(description));
+  const safeDesc = escapeHtml(truncateDescription(description));
   const safeUrl = escapeHtml(canonicalUrl);
 
   let html = template;
@@ -132,7 +114,10 @@ function renderPageHtml({ lang = 'ce', title, description, canonicalUrl, ogType,
     /<script type="application\/ld\+json" data-seo-jsonld>[\s\S]*?<\/script>/,
     () => `<script type="application/ld+json" data-seo-jsonld>${escapeJsonLd(jsonLd)}</script>`
   );
-  html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+  html = html.replace(
+    '<div id="root"></div>',
+    () => `<div id="root"></div><div id="static-content">${body}</div>`
+  );
   return html;
 }
 
@@ -164,7 +149,7 @@ for (const work of allWorks) {
   const altAuthors = [...new Set([work.author, authorEn, authorFr].filter(Boolean))];
   const authorDisplay =
     authorEn && authorEn !== work.author ? `${work.author} (${authorEn})` : work.author;
-  const canonicalUrl = `${siteUrl}/${work.type}/${work.id}`;
+  const canonicalUrl = buildCanonicalUrl(`/${work.type}/${work.id}`, siteUrl);
 
   const previewText =
     LANGS.map((l) => work.text_preview?.[l]).find(isPresent) ||
@@ -277,7 +262,7 @@ for (const [author, works] of worksByAuthor.entries()) {
   const altNames = [...new Set([author, authorEn, authorFr].filter(Boolean))];
   const display = authorEn && authorEn !== author ? `${author} / ${authorEn}` : author;
   const encoded = encodeURIComponent(author);
-  const canonicalUrl = `${siteUrl}/author/${encoded}`;
+  const canonicalUrl = buildCanonicalUrl(`/author/${encoded}`, siteUrl);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -411,7 +396,7 @@ for (const [type, works] of [
       name: 'Нохчийн дош',
       alternateName: ['Noxçiyn Doş', 'Chechen Literature Portal', 'Чеченская литература'],
       url: `${siteUrl}/`,
-      inLanguage: ['ce', 'ru', 'en', 'fr'],
+      inLanguage: LANGS,
       potentialAction: {
         '@type': 'SearchAction',
         target: `${siteUrl}/?q={search_term_string}`,
@@ -439,7 +424,10 @@ for (const [type, works] of [
     const avail = LANGS.filter((l) => isPresent(w.text?.[l])).join(', ');
     const authorEn = getAuthorName(w.author, 'en');
     const authorLabel = authorEn !== w.author ? `${w.author} (${authorEn})` : w.author;
-    const preview = truncate(LANGS.map((l) => w.text_preview?.[l]).find(isPresent) || '', 140);
+    const preview = truncateDescription(
+      LANGS.map((l) => w.text_preview?.[l]).find(isPresent) || '',
+      140
+    );
     lines.push(
       `- [${w.type}] ${titles} — ${authorLabel} [${avail}] — ${siteUrl}/${w.type}/${w.id}`
     );
@@ -449,4 +437,12 @@ for (const [type, works] of [
 }
 
 const totalPages = 1 + 1 + 3 + worksByAuthor.size + allWorks.length;
+for (const file of ['robots.txt', 'llms.txt']) {
+  const target = path.join(DIST_DIR, file);
+  const content = readFileSync(target, 'utf8');
+  if (!content.includes(PUBLIC_SITE_URL)) throw new Error(`${file}: domaine public incohérent`);
+  if (siteUrl !== PUBLIC_SITE_URL)
+    writeFileSync(target, content.replaceAll(PUBLIC_SITE_URL, siteUrl));
+}
+
 console.log(`✅ SEO/GEO pré-rendu : ${totalPages} pages HTML + llms-full.txt générés dans dist/`);

@@ -5,17 +5,29 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
         with:
-          node-version: 20
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
           cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
       - run: npm ci
-      - run: npm run validate-data
-      - run: npm run lint
-      - run: npm run test
+      - run: npm run format:check
+      - run: npm run check
+      - run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
+      - run: python3 scripts/verify_data.py --ci
       - run: npm run build
+      - run: npm run check:seo
+      - run: npm exec -- playwright install --with-deps chromium
+      - run: npm run test:e2e

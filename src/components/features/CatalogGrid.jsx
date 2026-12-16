@@ -13,11 +13,18 @@ export default function CatalogGrid({
   const { t } = useTranslation();
 
   if (results.length === 0) {
-    return <p className="catalog-grid__no-results">{t('search_no_results')}</p>;
+    return (
+      <p className="catalog-grid__no-results" role="status">
+        {t('search_no_results')}
+      </p>
+    );
   }
 
   return (
     <>
+      <p className="visually-hidden" role="status">
+        {t('results_label')} {results.length}
+      </p>
       <div className="catalog-grid">
         {visibleResults.map((work) => (
           <PoemCard key={work.id} work={work} contentLanguage={contentLanguage} />

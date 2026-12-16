@@ -1,17 +1,13 @@
+import { LANGUAGES, WORK_TYPES } from '@/catalogConfig';
+import CatalogView from '@/components/features/CatalogView';
+import { useCatalog } from '@/hooks/useCatalog';
 import { useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from '@/hooks/useTranslation';
-import { useSearch } from '@/hooks/useSearch';
-import { usePagination } from '@/hooks/usePagination';
-import { getAllTags } from '@/utils/searchUtils';
 import { buildCanonicalUrl, buildPageTitle, setPageMeta } from '@/utils/pageMeta';
-import SearchBar from '@/components/features/SearchBar';
-import CatalogGrid from '@/components/features/CatalogGrid';
 import { catalogWorks } from '@/data/catalog';
 import NotFound from './NotFound';
 import './Category.css';
-
-const VALID_TYPES = ['poem', 'song', 'prose'];
 
 export default function Category() {
   const { type } = useParams(); // 'poem', 'song', 'prose'
@@ -20,35 +16,14 @@ export default function Category() {
   // Pre-filter catalog data by type. useSearch applies content-language filtering.
   const categoryWorks = useMemo(() => catalogWorks.filter((w) => w.type === type), [type]);
 
-  const {
-    query,
-    setQuery,
-    filters,
-    setFilters,
-    sortBy,
-    setSortBy,
-    results,
-    contentWorks,
-    contentLanguage,
-    setContentLanguage,
-  } = useSearch(categoryWorks);
-  const allTags = useMemo(() => getAllTags(contentWorks), [contentWorks]);
+  const catalog = useCatalog(categoryWorks, type, type);
+  const { contentWorks } = catalog;
 
   // Map type to translation key
   const titleKey = type === 'poem' ? 'nav_poems' : type === 'song' ? 'nav_songs' : 'nav_prose';
 
-  const paginationKey = JSON.stringify({
-    type,
-    query,
-    tags: filters.tags,
-    sortBy,
-    contentLanguage,
-  });
-  const { visibleCount, showMore } = usePagination(paginationKey);
-  const visibleResults = results.slice(0, visibleCount);
-
   useEffect(() => {
-    if (!VALID_TYPES.includes(type)) return;
+    if (!WORK_TYPES.includes(type)) return;
     const canonicalPath = `/category/${type}`;
     setPageMeta({
       title: buildPageTitle([t(titleKey)], t('site_title')),
@@ -60,12 +35,12 @@ export default function Category() {
         name: t(titleKey),
         url: buildCanonicalUrl(canonicalPath),
         numberOfItems: categoryWorks.length,
-        inLanguage: ['ce', 'ru', 'en', 'fr'],
+        inLanguage: LANGUAGES,
       },
     });
   }, [t, titleKey, type, categoryWorks.length]);
 
-  if (!VALID_TYPES.includes(type)) {
+  if (!WORK_TYPES.includes(type)) {
     return <NotFound />;
   }
 
@@ -78,30 +53,7 @@ export default function Category() {
         </p>
       </header>
 
-      <section className="category__search">
-        <SearchBar
-          query={query}
-          setQuery={setQuery}
-          filters={filters}
-          setFilters={setFilters}
-          sortBy={sortBy}
-          setSortBy={setSortBy}
-          allTags={allTags}
-          hideTypeFilter={true}
-          contentLanguage={contentLanguage}
-          setContentLanguage={setContentLanguage}
-        />
-      </section>
-
-      <section className="category__results">
-        <CatalogGrid
-          results={results}
-          visibleResults={visibleResults}
-          visibleCount={visibleCount}
-          showMore={showMore}
-          contentLanguage={contentLanguage}
-        />
-      </section>
+      <CatalogView catalog={catalog} sectionClass="category" hideTypeFilter />
     </div>
   );
 }

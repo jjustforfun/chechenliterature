@@ -1,5 +1,6 @@
+import { WORK_TYPES } from '@/catalogConfig';
 import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigationType, useSearchParams } from 'react-router-dom';
 import {
   createSearchIndex,
   filterByContentLanguage,
@@ -11,8 +12,9 @@ import {
 import { CONTENT_LANGUAGES } from '../utils/contentLanguage';
 import { useLanguage } from '../context/LanguageContext';
 
-const VALID_TYPES = ['all', 'poem', 'song', 'prose'];
-const VALID_SORTS = ['date', 'language', 'alphabetical', 'author'];
+const VALID_TYPES = ['all', ...WORK_TYPES];
+// Relevance is the implicit order only while a search is active.
+const EXPLICIT_SORTS = ['date', 'language', 'alphabetical', 'author'];
 const VALID_LANGS = [...CONTENT_LANGUAGES, 'all'];
 
 export function parseSearchState(searchParams, defaultContentLanguage) {
@@ -34,7 +36,7 @@ export function parseSearchState(searchParams, defaultContentLanguage) {
       type: VALID_TYPES.includes(urlType) ? urlType : 'all',
       tags: urlTags,
     },
-    sortBy: VALID_SORTS.includes(urlSort) ? urlSort : 'date',
+    sortBy: EXPLICIT_SORTS.includes(urlSort) ? urlSort : urlQuery.trim() ? 'relevance' : 'date',
     contentLanguage: VALID_LANGS.includes(urlLang) ? urlLang : defaultContentLanguage,
   };
 }
@@ -49,7 +51,7 @@ export function parseSearchState(searchParams, defaultContentLanguage) {
  * @param {Array} works - Array of literary work objects (from index.json)
  * @returns {Object} Search state and setters
  */
-export function useSearch(works) {
+export function useSearch(works, { fixedType } = {}) {
   const { language } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const defaultContentLanguage = useMemo(
@@ -63,116 +65,80 @@ export function useSearch(works) {
   );
 
   const [query, setQuery] = useState(debouncedQuery);
-  const prevLanguageRef = useRef(language);
   const prevUrlQueryRef = useRef(debouncedQuery);
+  const { key, pathname, search } = useLocation();
+  const navigationType = useNavigationType();
 
-  // When the interface language changes, reset any explicit ?lang= override so
-  // contentLanguage falls back to the new default without echoing back to URL.
+  // Links and history discard pending input even when both URLs omit q.
+  // Local filter changes replace the current entry and preserve typing.
   useEffect(() => {
-    if (prevLanguageRef.current === language) return;
-    prevLanguageRef.current = language;
-    if (!searchParams.has('lang')) return;
-    setSearchParams(
-      (prev) => {
-        if (!prev.has('lang')) return prev;
-        const next = new URLSearchParams(prev);
-        next.delete('lang');
-        return next;
-      },
-      { replace: true }
-    );
-  }, [language, searchParams, setSearchParams]);
-
-  // Sync the input buffer when URL ?q= changes externally (tag links, back/forward)
-  useEffect(() => {
-    if (prevUrlQueryRef.current !== debouncedQuery) {
+    if (navigationType !== 'REPLACE' || prevUrlQueryRef.current !== debouncedQuery) {
       prevUrlQueryRef.current = debouncedQuery;
       setQuery(debouncedQuery);
     }
-  }, [debouncedQuery]);
+  }, [key, navigationType, debouncedQuery]);
 
-  // Debounce typing (300ms) before committing ?q= to URL searchParams
-  useEffect(() => {
-    const trimmed = query.trim();
-    if (trimmed === debouncedQuery.trim()) return undefined;
-    const timer = setTimeout(() => {
+  // A filter change commits the current input and the filter in one navigation.
+  const commitSearch = useCallback(
+    (update) => {
+      const next = new URLSearchParams(searchParams);
+      const trimmed = query.trim();
+      if (trimmed) next.set('q', trimmed);
+      else next.delete('q');
+      if (next.get('sort') === 'relevance') next.delete('sort');
+      update?.(next);
+      if (next.toString() === searchParams.toString()) return;
       prevUrlQueryRef.current = trimmed;
-      setSearchParams(
-        (prev) => {
-          const currentQ = (prev.get('q') || '').trim();
-          if (currentQ === trimmed) return prev;
-          const next = new URLSearchParams(prev);
-          if (trimmed) next.set('q', trimmed);
-          else next.delete('q');
-          return next;
-        },
-        { replace: true }
-      );
+      setSearchParams(next, { replace: true });
+    },
+    [query, searchParams, setSearchParams]
+  );
+
+  useEffect(() => {
+    if (query.trim() === debouncedQuery.trim()) return undefined;
+    const timer = setTimeout(() => {
+      // BrowserRouter updates history before React commits the next screen.
+      // A timer expiring in that interval still has the previous search params.
+      if (window.location.pathname !== pathname || window.location.search !== search) return;
+      commitSearch();
     }, 300);
     return () => clearTimeout(timer);
-  }, [query, debouncedQuery, setSearchParams]);
+  }, [query, debouncedQuery, commitSearch, key, pathname, search]);
 
   const setFilters = useCallback(
     (updater) => {
-      setSearchParams(
-        (prev) => {
-          const current = parseSearchState(prev, defaultContentLanguage).filters;
-          const nextFilters = typeof updater === 'function' ? updater(current) : updater;
-          const next = new URLSearchParams(prev);
-          next.delete('type');
-          next.delete('tag');
-          next.delete('tags');
-          if (
-            nextFilters?.type &&
-            VALID_TYPES.includes(nextFilters.type) &&
-            nextFilters.type !== 'all'
-          ) {
-            next.set('type', nextFilters.type);
-          }
-          const cleanTags = Array.from(
-            new Set((nextFilters?.tags || []).map((t) => String(t).trim()).filter(Boolean))
-          );
-          for (const tag of cleanTags) {
-            next.append('tag', tag);
-          }
-          return next.toString() === prev.toString() ? prev : next;
-        },
-        { replace: true }
-      );
+      const nextFilters = typeof updater === 'function' ? updater(filters) : updater;
+      commitSearch((next) => {
+        next.delete('type');
+        next.delete('tag');
+        next.delete('tags');
+        if (VALID_TYPES.includes(nextFilters?.type) && nextFilters.type !== 'all') {
+          next.set('type', nextFilters.type);
+        }
+        const tags = (nextFilters?.tags || []).map((tag) => String(tag).trim()).filter(Boolean);
+        for (const tag of new Set(tags)) next.append('tag', tag);
+      });
     },
-    [defaultContentLanguage, setSearchParams]
+    [filters, commitSearch]
   );
 
   const setSortBy = useCallback(
     (nextSort) => {
-      const resolved = VALID_SORTS.includes(nextSort) ? nextSort : 'date';
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          if (resolved === 'date') next.delete('sort');
-          else next.set('sort', resolved);
-          return next.toString() === prev.toString() ? prev : next;
-        },
-        { replace: true }
-      );
+      commitSearch((next) => {
+        if (nextSort === 'relevance') next.delete('sort');
+        else next.set('sort', EXPLICIT_SORTS.includes(nextSort) ? nextSort : 'date');
+      });
     },
-    [setSearchParams]
+    [commitSearch]
   );
 
   const setContentLanguage = useCallback(
     (nextLang) => {
-      const resolved = VALID_LANGS.includes(nextLang) ? nextLang : defaultContentLanguage;
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          if (resolved === defaultContentLanguage) next.delete('lang');
-          else next.set('lang', resolved);
-          return next.toString() === prev.toString() ? prev : next;
-        },
-        { replace: true }
-      );
+      commitSearch((next) => {
+        next.set('lang', VALID_LANGS.includes(nextLang) ? nextLang : defaultContentLanguage);
+      });
     },
-    [defaultContentLanguage, setSearchParams]
+    [defaultContentLanguage, commitSearch]
   );
 
   const contentWorks = useMemo(
@@ -181,32 +147,42 @@ export function useSearch(works) {
   );
 
   // Create Fuse.js index using only the selected content language's works.
-  const fuseIndex = useMemo(() => createSearchIndex(contentWorks), [contentWorks]);
+  const hasQuery = Boolean(debouncedQuery.trim());
+  const fuseIndex = useMemo(
+    () => (hasQuery ? createSearchIndex(contentWorks) : null),
+    [hasQuery, contentWorks]
+  );
 
   // Compute results: text search → type filter → tag filter → sort
   const results = useMemo(() => {
     let result;
 
     // Step 1: Text search (or return all if no query)
-    if (debouncedQuery.trim()) {
+    if (fuseIndex) {
       result = fuseIndex.search(debouncedQuery).map((r) => r.item);
     } else {
       result = [...contentWorks];
     }
 
     // Step 2: Filter by type
-    result = filterByType(result, filters.type);
+    result = filterByType(result, fixedType || filters.type);
 
     // Step 3: Filter by tags
     result = filterByTags(result, filters.tags);
 
-    // Step 4: Sort (only when no text query, to preserve relevance ranking)
-    if (!debouncedQuery.trim()) {
-      result = sortWorks(result, sortBy, contentLanguage === 'all' ? language : contentLanguage);
-    }
+    result = sortWorks(result, sortBy, contentLanguage, language);
 
     return result;
-  }, [debouncedQuery, contentWorks, fuseIndex, filters, sortBy, language, contentLanguage]);
+  }, [
+    debouncedQuery,
+    contentWorks,
+    fuseIndex,
+    filters,
+    sortBy,
+    language,
+    contentLanguage,
+    fixedType,
+  ]);
 
   return {
     query,

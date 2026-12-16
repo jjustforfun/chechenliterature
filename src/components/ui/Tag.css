@@ -12,6 +12,7 @@
 }
 
 .tag--clickable {
+  text-decoration: none;
   cursor: pointer;
 }
 .tag--clickable:hover {

@@ -20,9 +20,15 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { indexDifferences, toIndexEntry } from './catalog-index.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../src/data');
+// Validate source records before deriving or writing the index.
+execFileSync(process.execPath, [path.join(__dirname, 'validate-data.mjs'), '--sources-only'], {
+  stdio: 'inherit',
+});
 const DRY_RUN = process.argv.includes('--dry-run');
 
 function load(name) {
@@ -35,45 +41,13 @@ const prose = load('prose.json');
 const currentIndex = load('index.json');
 
 const fullById = new Map([...poems, ...songs, ...prose].map((w) => [w.id, w]));
-const indexById = new Map(currentIndex.map((w) => [w.id, w]));
+const indexById = new Map(currentIndex.map((w) => [w?.id, w]));
+if (currentIndex.some((entry) => !entry?.id) || indexById.size !== currentIndex.length) {
+  throw new Error('Index existant invalide. Examiner les identifiants avant de le régénérer.');
+}
 
 const orphans = currentIndex.filter((w) => !fullById.has(w.id));
 const missing = [...fullById.values()].filter((w) => !indexById.has(w.id));
-
-const LANGS = ['ce', 'ru', 'en', 'fr'];
-const isPresentText = (v) => typeof v === 'string' && v.trim().length > 0;
-
-function makePreview(text) {
-  if (!isPresentText(text)) return '';
-  const firstLine =
-    text
-      .split('\n')
-      .find((line) => line.trim())
-      ?.trim() || '';
-  return firstLine.length > 160 ? `${firstLine.slice(0, 157)}…` : firstLine;
-}
-
-function toIndexEntry(full) {
-  const availableLanguages = LANGS.filter((lang) => isPresentText(full.text?.[lang]));
-  const textPreview = { ...(full.text_preview || {}) };
-  // Garantit un aperçu pour chaque langue disponible (même logique que
-  // l'ancien backfill runtime de catalog.js, désormais figée à la génération).
-  for (const lang of availableLanguages) {
-    if (!isPresentText(textPreview[lang])) {
-      textPreview[lang] = makePreview(full.text?.[lang]);
-    }
-  }
-  return {
-    id: full.id,
-    type: full.type,
-    title: full.title,
-    author: full.author,
-    tags: full.tags || [],
-    text_preview: textPreview,
-    available_languages: availableLanguages,
-    date_added: full.date_added || null,
-  };
-}
 
 // Ordre stable : ordre actuel de l'index (sans orphelins), puis nouveaux à la fin.
 const next = [];
@@ -95,29 +69,8 @@ console.log(
   `manquants (ajoutés à l'index): ${missing.length}${missing.length ? ' -> ' + missing.map((w) => w.id).join(', ') : ''}`
 );
 
-// Détecte les désynchronisations qui seront écrasées (titre/auteur/tags/preview/date)
-let resync = 0;
-for (const entry of next) {
-  const old = indexById.get(entry.id);
-  if (
-    old &&
-    JSON.stringify(old) !== JSON.stringify({ ...old, ...entry }) &&
-    JSON.stringify({
-      id: old.id,
-      type: old.type,
-      title: old.title,
-      author: old.author,
-      tags: old.tags,
-      text_preview: old.text_preview,
-      available_languages: old.available_languages,
-      date_added: old.date_added ?? null,
-    }) !== JSON.stringify(entry)
-  ) {
-    resync += 1;
-  }
-}
-console.log(`entrées resynchronisées depuis le full: ${resync}`);
-
+const differences = indexDifferences([...fullById.values()], currentIndex);
+for (const difference of differences) console.log(difference);
 if (DRY_RUN) {
   console.log('(dry-run: index.json non modifié)');
   process.exit(0);

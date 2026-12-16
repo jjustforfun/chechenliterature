@@ -1,8 +1,7 @@
 import { createContext, useContext, useReducer, useEffect } from 'react';
 import { readStorage, writeStorage } from '@/utils/storage';
 
-const LANGUAGES = ['ce', 'ru', 'en', 'fr'];
-const DEFAULT_LANG = 'ce';
+import { LANGUAGES, DEFAULT_LANGUAGE } from '@/catalogConfig';
 
 const LanguageContext = createContext(null);
 
@@ -19,7 +18,7 @@ function getInitialLanguage() {
   // localStorage has priority over default
   const saved = readStorage('lang');
   if (saved && LANGUAGES.includes(saved)) return saved;
-  return DEFAULT_LANG;
+  return DEFAULT_LANGUAGE;
 }
 
 export function LanguageProvider({ children }) {

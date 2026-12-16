@@ -36,3 +36,14 @@ describe('parseSearchState', () => {
     });
   });
 });
+
+describe('relevance ordering', () => {
+  it('uses the date when relevance is requested without a query', () => {
+    expect(parseSearchState(new URLSearchParams('sort=relevance&q=+'), 'ce').sortBy).toBe('date');
+  });
+
+  it('keeps an explicit date sort while searching', () => {
+    expect(parseSearchState(new URLSearchParams('q=test&sort=date'), 'ce').sortBy).toBe('date');
+    expect(parseSearchState(new URLSearchParams('q=test'), 'ce').sortBy).toBe('relevance');
+  });
+});

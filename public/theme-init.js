@@ -1,4 +1,3 @@
-document.documentElement.classList.add('js-loading');
 (function () {
   try {
     var saved = localStorage.getItem('theme');

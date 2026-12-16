@@ -12,16 +12,18 @@
  *
  * Ne modifie AUCUN fichier.
  */
+import { LANGUAGES as LANGS, WORK_FILES } from '../src/catalogConfig.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { indexDifferences, isCalendarDate } from './catalog-index.mjs';
 import { isSafeAuthorSegment, isSafeHttpUrl, isValidWorkId } from '../src/utils/urlValidation.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../src/data');
-const LANGS = ['ce', 'ru', 'en', 'fr'];
-const TYPES = ['poem', 'song', 'prose'];
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const SOURCE_TYPES = Object.fromEntries(
+  Object.entries(WORK_FILES).map(([type, file]) => [file, type])
+);
 
 let errors = [];
 let warnings = [];
@@ -43,6 +45,10 @@ function isPresent(v) {
 function checkFullFile(name, works, seenIds) {
   works.forEach((w, i) => {
     const where = `${name}[${i}] (id=${w?.id ?? '?'})`;
+    if (!w || typeof w !== 'object' || Array.isArray(w)) {
+      errors.push(`${where}: une œuvre doit être un objet`);
+      return;
+    }
     if (!w.id || typeof w.id !== 'string') errors.push(`${where}: "id" manquant ou non-string`);
     else {
       if (!isValidWorkId(w.id)) {
@@ -51,18 +57,22 @@ function checkFullFile(name, works, seenIds) {
       if (seenIds.has(w.id)) errors.push(`${where}: id dupliqué "${w.id}"`);
       seenIds.set(w.id, name);
     }
-    if (!TYPES.includes(w.type))
-      errors.push(`${where}: "type" invalide (${JSON.stringify(w.type)})`);
+    if (w.type !== SOURCE_TYPES[name])
+      errors.push(
+        `${where}: "type" attendu ${SOURCE_TYPES[name]}, reçu (${JSON.stringify(w.type)})`
+      );
     if (!w.author || typeof w.author !== 'string') errors.push(`${where}: "author" manquant`);
     else if (!isSafeAuthorSegment(w.author)) {
       errors.push(`${where}: "author" invalide pour URL/chemin (${JSON.stringify(w.author)})`);
     }
     for (const f of ['title', 'text', 'text_preview']) {
-      if (!w[f] || typeof w[f] !== 'object') {
+      if (!w[f] || typeof w[f] !== 'object' || Array.isArray(w[f])) {
         errors.push(`${where}: "${f}" manquant ou non-objet`);
         continue;
       }
       for (const lang of Object.keys(w[f])) {
+        if (w[f][lang] !== null && typeof w[f][lang] !== 'string')
+          errors.push(`${where}: "${f}.${lang}" doit être une chaîne ou null`);
         if (!LANGS.includes(lang))
           warnings.push(`${where}: "${f}" a une clé de langue inattendue "${lang}"`);
       }
@@ -81,7 +91,9 @@ function checkFullFile(name, works, seenIds) {
     if (!hasText) errors.push(`${where}: aucun texte plein dans aucune langue`);
     const hasPreview = LANGS.some((l) => isPresent(w.text_preview?.[l]));
     if (!hasPreview) warnings.push(`${where}: aucun text_preview (la carte sera vide)`);
-    if (w.date_added && !DATE_RE.test(w.date_added)) {
+    if (!Array.isArray(w.tags) || w.tags.some((tag) => typeof tag !== 'string' || !tag.trim()))
+      errors.push(`${where}: "tags" doit être un tableau de chaînes non vides`);
+    if (w.date_added != null && !isCalendarDate(w.date_added)) {
       errors.push(`${where}: "date_added" doit être YYYY-MM-DD (${JSON.stringify(w.date_added)})`);
     }
     if (w.external_links !== undefined) {
@@ -89,12 +101,15 @@ function checkFullFile(name, works, seenIds) {
         errors.push(`${where}: "external_links" doit être un tableau`);
       else {
         w.external_links.forEach((l, j) => {
-          if (typeof l === 'string') {
-            if (!l.trim()) errors.push(`${where}: external_links[${j}] est une chaîne vide`);
-            else
-              warnings.push(
-                `${where}: external_links[${j}] est une chaîne legacy, convertir en {label, url}`
-              );
+          if (
+            !l ||
+            typeof l !== 'object' ||
+            Array.isArray(l) ||
+            (l.label !== undefined && typeof l.label !== 'string')
+          ) {
+            errors.push(
+              `${where}: external_links[${j}] doit être un objet avec URL et libellé facultatif`
+            );
             return;
           }
           if (!isSafeHttpUrl(l?.url)) {
@@ -113,85 +128,17 @@ function checkFullFile(name, works, seenIds) {
 const poems = load('poems.json');
 const songs = load('songs.json');
 const prose = load('prose.json');
-const index = load('index.json');
+const sourcesOnly = process.argv.includes('--sources-only');
+const index = sourcesOnly ? [] : load('index.json');
 
 const seenIds = new Map();
 checkFullFile('poems.json', poems, seenIds);
 checkFullFile('songs.json', songs, seenIds);
 checkFullFile('prose.json', prose, seenIds);
 
-const fullById = new Map([...poems, ...songs, ...prose].map((w) => [w.id, w]));
-
-// --- Contrôles index ---
-const indexIds = new Set();
-index.forEach((w, i) => {
-  const where = `index.json[${i}] (id=${w?.id ?? '?'})`;
-  if (!w.id) {
-    errors.push(`${where}: "id" manquant`);
-    return;
-  }
-  if (indexIds.has(w.id)) errors.push(`${where}: id dupliqué dans index.json "${w.id}"`);
-  indexIds.add(w.id);
-  if (!TYPES.includes(w.type)) errors.push(`${where}: "type" invalide`);
-  // Schéma attendu du catalogue léger : exactement ces 8 clés.
-  // available_languages rend l'index autosuffisant pour le filtrage par langue
-  // (les textes pleins sont chargés à la demande sur les pages d'œuvres),
-  // et date_added permet le tri par date sans charger les textes complets.
-  const expected = [
-    'author',
-    'available_languages',
-    'date_added',
-    'id',
-    'tags',
-    'text_preview',
-    'title',
-    'type',
-  ]
-    .sort()
-    .join(',');
-  const actual = Object.keys(w).sort().join(',');
-  if (actual !== expected) {
-    warnings.push(
-      `${where}: clés inattendues (attendu id/type/title/author/tags/text_preview/available_languages/date_added, trouvé: ${Object.keys(w).sort().join(',')})`
-    );
-  }
-  if (!fullById.has(w.id)) {
-    errors.push(
-      `${where}: ORPHELIN — présent dans index.json mais absent de poems/songs/prose.json`
-    );
-  } else {
-    const full = fullById.get(w.id);
-    if (full.type !== w.type) errors.push(`${where}: type "${w.type}" != full "${full.type}"`);
-    if (full.author !== w.author)
-      warnings.push(
-        `${where}: author désynchronisé (index=${JSON.stringify(w.author)} full=${JSON.stringify(full.author)})`
-      );
-    const fullDate = full.date_added || null;
-    if ((w.date_added || null) !== fullDate) {
-      errors.push(
-        `${where}: date_added désynchronisé (index=${JSON.stringify(w.date_added)} full=${JSON.stringify(fullDate)}) — relancez generate-index`
-      );
-    }
-    const derived = LANGS.filter((lang) => isPresent(full.text?.[lang]));
-    if (JSON.stringify(w.available_languages) !== JSON.stringify(derived)) {
-      errors.push(
-        `${where}: available_languages désynchronisé (index=${JSON.stringify(w.available_languages)} full=${JSON.stringify(derived)}) — relancez generate-index`
-      );
-    }
-    for (const lang of derived) {
-      if (!isPresent(w.text_preview?.[lang])) {
-        errors.push(
-          `${where}: text_preview manquant pour "${lang}" (texte plein disponible) — relancez generate-index`
-        );
-      }
-    }
-  }
-});
-
-for (const [id] of fullById) {
-  if (!indexIds.has(id))
-    errors.push(`index.json: MANQUANT — "${id}" existe dans le full mais pas dans le catalogue`);
-}
+const fullWorks = [...poems, ...songs, ...prose].filter(Boolean);
+const fullById = new Map(fullWorks.map((w) => [w.id, w]));
+if (!sourcesOnly && !errors.length) errors.push(...indexDifferences(fullWorks, index));
 
 // --- Couverture ---
 const cov = Object.fromEntries(LANGS.map((l) => [l, 0]));
@@ -202,7 +149,7 @@ for (const w of fullById.values()) {
 console.log(
   `full: poems=${poems.length} songs=${songs.length} prose=${prose.length} total=${fullById.size}`
 );
-console.log(`index: ${index.length}`);
+if (!sourcesOnly) console.log(`index: ${index.length}`);
 console.log(`couverture texte plein: ${LANGS.map((l) => `${l}=${cov[l]}`).join(' ')}`);
 
 if (warnings.length) {
