@@ -11,7 +11,7 @@
 - React Router (клиентский роутинг)
 - Fuse.js (fuzzy-поиск)
 - CSS Custom Properties (тёмная/светлая тема)
-- Bunny Fonts (Inter + Noto Serif)
+- Локальные шрифты Inter + Noto Serif (woff2, без внешних CDN)
 
 ## Запуск
 
