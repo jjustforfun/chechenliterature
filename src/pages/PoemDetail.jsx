@@ -24,7 +24,9 @@ const FONT_SCALES = [0.9, 1, 1.15, 1.3];
 const DEFAULT_SCALE_INDEX = 1;
 
 function getInitialScaleIndex() {
-  const saved = Number(readStorage('reading_font_scale'));
+  const raw = readStorage('reading_font_scale');
+  if (raw === null || raw === '') return DEFAULT_SCALE_INDEX;
+  const saved = Number(raw);
   if (Number.isInteger(saved) && saved >= 0 && saved < FONT_SCALES.length) {
     return saved;
   }
