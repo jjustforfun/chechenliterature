@@ -2,6 +2,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none;
   border-radius: var(--radius-md);
   font-weight: 500;
   cursor: pointer;
@@ -23,6 +24,7 @@
 }
 .btn--primary:hover {
   background-color: var(--color-accent-hover);
+  color: white;
 }
 
 .btn--secondary {

@@ -35,12 +35,16 @@ const PoemCard = ({ work, contentLanguage }) => {
   };
 
   return (
-    <Link to={detailPath} className="poem-card">
+    <article className="poem-card">
       <div className="poem-card__type">
         {t(work.type === 'prose' ? 'filter_prose' : `filter_${work.type}s`)}
       </div>
       <div className="poem-card__title-row">
-        <h3 className="poem-card__title">{titleField.text}</h3>
+        <h3 className="poem-card__title">
+          <Link to={detailPath} className="poem-card__link">
+            {titleField.text}
+          </Link>
+        </h3>
         {showLanguageBadge && (
           <span className="poem-card__language" title={t('content_language_label')}>
             {t(`language_${displayLanguage}`)}
@@ -57,7 +61,7 @@ const PoemCard = ({ work, contentLanguage }) => {
           ))}
         </div>
       )}
-    </Link>
+    </article>
   );
 };
 

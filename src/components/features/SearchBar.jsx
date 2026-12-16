@@ -78,6 +78,7 @@ const SearchBar = ({
             {types.map((type) => (
               <button
                 key={type}
+                type="button"
                 className={`search-bar__type-btn ${filters.type === type ? 'active' : ''}`}
                 onClick={() => handleTypeChange(type)}
               >
@@ -136,6 +137,7 @@ const SearchBar = ({
             <span className="search-bar__tags-label">{t('tags_label')}</span>
             {showTagsToggle && (
               <button
+                type="button"
                 className="search-bar__tags-toggle"
                 onClick={() => setShowAllTags((v) => !v)}
                 aria-expanded={showAllTags}

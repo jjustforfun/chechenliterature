@@ -12,6 +12,8 @@ import {
 import { findSimilarWorks } from '@/utils/searchUtils';
 import { getAuthorName, getWorkAuthor, isNamedAuthor } from '@/utils/authorName';
 import { buildCanonicalUrl, buildPageTitle, setPageMeta } from '@/utils/pageMeta';
+import { readStorage, writeStorage } from '@/utils/storage';
+import { isSafeHttpUrl } from '@/utils/urlValidation';
 import SimilarWorks from '@/components/features/SimilarWorks';
 import Tag from '@/components/ui/Tag';
 import Button from '@/components/ui/Button';
@@ -22,13 +24,9 @@ const FONT_SCALES = [0.9, 1, 1.15, 1.3];
 const DEFAULT_SCALE_INDEX = 1;
 
 function getInitialScaleIndex() {
-  try {
-    const saved = Number(localStorage.getItem('reading_font_scale'));
-    if (Number.isInteger(saved) && saved >= 0 && saved < FONT_SCALES.length) {
-      return saved;
-    }
-  } catch {
-    // Ignore localStorage errors
+  const saved = Number(readStorage('reading_font_scale'));
+  if (Number.isInteger(saved) && saved >= 0 && saved < FONT_SCALES.length) {
+    return saved;
   }
   return DEFAULT_SCALE_INDEX;
 }
@@ -62,19 +60,29 @@ export default function PoemDetail() {
   // Full texts are lazy-loaded (code-split) so catalog pages stay light.
   const [work, setWork] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let alive = true;
     setIsLoading(true);
-    loadFullWorks().then(({ fullWorksById }) => {
-      if (!alive) return;
-      setWork(fullWorksById.get(id) || null);
-      setIsLoading(false);
-    });
+    setLoadError(false);
+    loadFullWorks()
+      .then(({ fullWorksById }) => {
+        if (!alive) return;
+        setWork(fullWorksById.get(id) || null);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        if (!alive) return;
+        setWork(null);
+        setLoadError(true);
+        setIsLoading(false);
+      });
     return () => {
       alive = false;
     };
-  }, [id]);
+  }, [id, retryCount]);
 
   const availableLanguages = useMemo(() => getAvailableContentLanguages(work), [work]);
   const activeText = getFieldInLanguage(work, 'text', contentLanguage);
@@ -122,11 +130,7 @@ export default function PoemDetail() {
   const updateFontScale = (nextIndex) => {
     const clamped = Math.max(0, Math.min(FONT_SCALES.length - 1, nextIndex));
     setFontScaleIndex(clamped);
-    try {
-      localStorage.setItem('reading_font_scale', String(clamped));
-    } catch {
-      // Ignore localStorage errors
-    }
+    writeStorage('reading_font_scale', clamped);
   };
 
   const handleShare = async () => {
@@ -153,6 +157,13 @@ export default function PoemDetail() {
   useEffect(() => {
     if (isLoading) {
       setPageMeta({ title: t('site_title') });
+    } else if (loadError) {
+      setPageMeta({
+        title: buildPageTitle([t('load_error_title')], t('site_title')),
+        canonicalPath: null,
+        robots: 'noindex, nofollow',
+        jsonLd: null,
+      });
     } else if (!work) {
       setPageMeta({
         title: buildPageTitle([t('page_not_found')], t('site_title')),
@@ -214,6 +225,7 @@ export default function PoemDetail() {
   }, [
     work,
     isLoading,
+    loadError,
     id,
     language,
     contentLanguage,
@@ -228,6 +240,22 @@ export default function PoemDetail() {
     return (
       <div className="poem-detail poem-detail--loading">
         <p>{t('loading')}</p>
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="poem-detail poem-detail--error" role="alert">
+        <h1>{t('load_error_title')}</h1>
+        <div className="poem-detail__error-actions">
+          <Button type="button" variant="secondary" onClick={() => setRetryCount((c) => c + 1)}>
+            {t('retry')}
+          </Button>
+          <Link to="/" className="btn btn--primary btn--md">
+            {t('go_home')}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -248,20 +276,21 @@ export default function PoemDetail() {
     .map((link) => {
       if (typeof link === 'string') {
         const url = link.trim();
-        return url ? { label: url, url } : null;
+        return isSafeHttpUrl(url) ? { label: url, url } : null;
       }
-      if (link?.url?.trim()) return link;
+      if (isSafeHttpUrl(link?.url)) {
+        return { ...link, url: link.url.trim() };
+      }
       return null;
     })
     .filter(Boolean);
 
   const isParallel = translationMode === 'parallel' && activeText.text && translationText.text;
-  const fontScale = FONT_SCALES[fontScaleIndex] || 1;
 
   return (
     <article
       className={`poem-detail${isParallel ? ' poem-detail--parallel' : ''}`}
-      style={{ '--reading-scale': fontScale }}
+      data-font-scale={fontScaleIndex}
     >
       {/* Canonical answer block for AI crawlers */}
       <div className="poem-detail__meta-block">

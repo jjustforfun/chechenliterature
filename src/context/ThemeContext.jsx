@@ -1,12 +1,17 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { readStorage, writeStorage } from '@/utils/storage';
 
 const ThemeContext = createContext(null);
 
 function getInitialTheme() {
-  const saved = localStorage.getItem('theme');
+  const saved = readStorage('theme');
   if (saved === 'light' || saved === 'dark') return saved;
   // Respect OS preference on first visit
-  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  if (
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-color-scheme: dark)').matches
+  ) {
     return 'dark';
   }
   return 'light';
@@ -19,7 +24,7 @@ export function ThemeProvider({ children }) {
     document.documentElement.setAttribute('data-theme', t);
     // Also set color-scheme for native elements (scrollbars, form controls)
     document.documentElement.style.colorScheme = t;
-    localStorage.setItem('theme', t);
+    writeStorage('theme', t);
   }, []);
 
   const toggleTheme = useCallback(() => {

@@ -83,6 +83,7 @@ const Header = () => {
           </div>
 
           <button
+            type="button"
             className="header__hamburger"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? t('menu_close') : t('menu_open')}
@@ -142,6 +143,7 @@ const Header = () => {
               </div>
             </div>
             <button
+              type="button"
               className="header__mobile-close"
               onClick={closeMenu}
               aria-label={t('menu_close')}

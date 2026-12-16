@@ -20,15 +20,25 @@ export const catalogWorks = indexData.map((catalogWork) => ({
  * Use on detail pages; catalog pages only need `catalogWorks`.
  */
 let cache = null;
+let pendingPromise = null;
+
 export async function loadFullWorks() {
-  if (!cache) {
-    const [poems, songs, prose] = await Promise.all([
+  if (cache) return cache;
+  if (!pendingPromise) {
+    pendingPromise = Promise.all([
       import('./poems.json').then((module) => module.default),
       import('./songs.json').then((module) => module.default),
       import('./prose.json').then((module) => module.default),
-    ]);
-    const fullWorks = [...poems, ...songs, ...prose];
-    cache = { fullWorks, fullWorksById: new Map(fullWorks.map((work) => [work.id, work])) };
+    ])
+      .then(([poems, songs, prose]) => {
+        const fullWorks = [...poems, ...songs, ...prose];
+        cache = { fullWorks, fullWorksById: new Map(fullWorks.map((work) => [work.id, work])) };
+        return cache;
+      })
+      .catch((error) => {
+        pendingPromise = null;
+        throw error;
+      });
   }
-  return cache;
+  return pendingPromise;
 }

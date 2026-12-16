@@ -58,27 +58,8 @@
         }
       }
     </script>
-    <style>
-      .js-loading .seo-fallback {
-        display: none;
-      }
-    </style>
-    <script>
-      document.documentElement.classList.add('js-loading');
-      (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          var theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.setAttribute('data-theme', theme);
-          document.documentElement.style.colorScheme = theme;
-        } catch (e) {}
-      })();
-    </script>
+    <link rel="stylesheet" href="/init.css" />
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

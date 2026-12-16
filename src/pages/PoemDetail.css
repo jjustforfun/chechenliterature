@@ -6,14 +6,44 @@
   transition: max-width var(--transition-base);
 }
 
+.poem-detail[data-font-scale='0'] {
+  --reading-scale: 0.9;
+}
+
+.poem-detail[data-font-scale='1'] {
+  --reading-scale: 1;
+}
+
+.poem-detail[data-font-scale='2'] {
+  --reading-scale: 1.15;
+}
+
+.poem-detail[data-font-scale='3'] {
+  --reading-scale: 1.3;
+}
+
 .poem-detail--parallel {
   max-width: 1120px;
 }
 
 .poem-detail--loading,
-.poem-detail--not-found {
+.poem-detail--not-found,
+.poem-detail--error {
   text-align: center;
   color: var(--color-text-muted);
+}
+
+.poem-detail--error h1 {
+  font-size: var(--text-2xl);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-6);
+}
+
+.poem-detail__error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
 }
 
 .poem-detail__meta-block {

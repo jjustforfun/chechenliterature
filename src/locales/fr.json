@@ -59,5 +59,8 @@
   "font_size_increase": "Agrandir le texte",
   "random_work": "Œuvre aléatoire",
   "authors_count_label": "auteurs",
-  "sort_by_works_count": "Par nombre d'œuvres"
+  "sort_by_works_count": "Par nombre d'œuvres",
+  "load_error_title": "Impossible de charger cette œuvre",
+  "retry": "Réessayer",
+  "unexpected_error_title": "Une erreur est survenue"
 }

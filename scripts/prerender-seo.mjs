@@ -18,6 +18,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { getAuthorName, isNamedAuthor } from '../src/utils/authorName.js';
+import { isSafeAuthorSegment, isSafeHttpUrl, isValidWorkId } from '../src/utils/urlValidation.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -79,7 +80,10 @@ function firstTitle(work) {
 }
 
 function writeRouteHtml(relPath, htmlContent) {
-  const targetDir = relPath ? path.join(DIST_DIR, relPath) : DIST_DIR;
+  const targetDir = relPath ? path.resolve(DIST_DIR, relPath) : DIST_DIR;
+  if (targetDir !== DIST_DIR && !targetDir.startsWith(`${DIST_DIR}${path.sep}`)) {
+    throw new Error(`Refusing to write prerendered HTML outside dist: ${relPath}`);
+  }
   mkdirSync(targetDir, { recursive: true });
   writeFileSync(path.join(targetDir, 'index.html'), htmlContent, 'utf-8');
 }
@@ -90,45 +94,45 @@ function renderPageHtml({ lang = 'ce', title, description, canonicalUrl, ogType,
   const safeUrl = escapeHtml(canonicalUrl);
 
   let html = template;
-  html = html.replace(/<html lang="[^"]*">/, `<html lang="${escapeHtml(lang)}">`);
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`);
+  html = html.replace(/<html lang="[^"]*">/, () => `<html lang="${escapeHtml(lang)}">`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${safeTitle}</title>`);
   html = html.replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
-    `<meta name="description" content="${safeDesc}" />`
+    () => `<meta name="description" content="${safeDesc}" />`
   );
   html = html.replace(
     /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
-    `<link rel="canonical" href="${safeUrl}" />`
+    () => `<link rel="canonical" href="${safeUrl}" />`
   );
   html = html.replace(
     /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:title" content="${safeTitle}" />`
+    () => `<meta property="og:title" content="${safeTitle}" />`
   );
   html = html.replace(
     /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:description" content="${safeDesc}" />`
+    () => `<meta property="og:description" content="${safeDesc}" />`
   );
   html = html.replace(
     /<meta\s+property="og:type"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:type" content="${escapeHtml(ogType || 'website')}" />`
+    () => `<meta property="og:type" content="${escapeHtml(ogType || 'website')}" />`
   );
   html = html.replace(
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
-    `<meta property="og:url" content="${safeUrl}" />`
+    () => `<meta property="og:url" content="${safeUrl}" />`
   );
   html = html.replace(
     /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/,
-    `<meta name="twitter:title" content="${safeTitle}" />`
+    () => `<meta name="twitter:title" content="${safeTitle}" />`
   );
   html = html.replace(
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/,
-    `<meta name="twitter:description" content="${safeDesc}" />`
+    () => `<meta name="twitter:description" content="${safeDesc}" />`
   );
   html = html.replace(
     /<script type="application\/ld\+json" data-seo-jsonld>[\s\S]*?<\/script>/,
-    `<script type="application/ld+json" data-seo-jsonld>${escapeJsonLd(jsonLd)}</script>`
+    () => `<script type="application/ld+json" data-seo-jsonld>${escapeJsonLd(jsonLd)}</script>`
   );
-  html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
   return html;
 }
 
@@ -149,6 +153,9 @@ const namedAuthors = [...worksByAuthor.keys()].filter(isNamedAuthor);
 
 // 1. Pre-render work detail pages (/poem|song|prose/:id)
 for (const work of allWorks) {
+  if (!isValidWorkId(work.id)) {
+    throw new Error(`Invalid work id for prerender: ${work.id}`);
+  }
   const { text: mainTitle, lang: titleLang } = firstTitle(work);
   const availLangs = LANGS.filter((l) => isPresent(work.text?.[l]));
   const primaryLang = availLangs[0] || titleLang;
@@ -228,13 +235,13 @@ for (const work of allWorks) {
     })
     .join('');
 
+  const safeLinks = (work.external_links || []).filter((l) => isSafeHttpUrl(l?.url));
   const linksHtml =
-    work.external_links?.length > 0
-      ? `<ul>${work.external_links
-          .filter((l) => l?.url)
+    safeLinks.length > 0
+      ? `<ul>${safeLinks
           .map(
             (l) =>
-              `<li><a href="${escapeHtml(l.url)}" rel="noopener noreferrer">${escapeHtml(l.label || l.url)}</a></li>`
+              `<li><a href="${escapeHtml(l.url.trim())}" rel="noopener noreferrer">${escapeHtml(l.label || l.url)}</a></li>`
           )
           .join('')}</ul>`
       : '';
@@ -262,6 +269,9 @@ ${linksHtml}
 
 // 2. Pre-render author pages (/author/:slug)
 for (const [author, works] of worksByAuthor.entries()) {
+  if (!isSafeAuthorSegment(author)) {
+    throw new Error(`Unsafe author path segment for prerender: ${author}`);
+  }
   const authorEn = getAuthorName(author, 'en');
   const authorFr = getAuthorName(author, 'fr');
   const altNames = [...new Set([author, authorEn, authorFr].filter(Boolean))];

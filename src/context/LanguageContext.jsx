@@ -1,4 +1,5 @@
 import { createContext, useContext, useReducer, useEffect } from 'react';
+import { readStorage, writeStorage } from '@/utils/storage';
 
 const LANGUAGES = ['ce', 'ru', 'en', 'fr'];
 const DEFAULT_LANG = 'ce';
@@ -16,7 +17,7 @@ function languageReducer(state, action) {
 
 function getInitialLanguage() {
   // localStorage has priority over default
-  const saved = localStorage.getItem('lang');
+  const saved = readStorage('lang');
   if (saved && LANGUAGES.includes(saved)) return saved;
   return DEFAULT_LANG;
 }
@@ -34,7 +35,7 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = state.language;
-    localStorage.setItem('lang', state.language);
+    writeStorage('lang', state.language);
   }, [state.language]);
 
   return (

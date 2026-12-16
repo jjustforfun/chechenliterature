@@ -59,5 +59,8 @@
   "font_size_increase": "Йоза доккхадан",
   "random_work": "Цахууш хаьржина говзар",
   "authors_count_label": "яздархой",
-  "sort_by_works_count": "Говзарийн дукхаллица"
+  "sort_by_works_count": "Говзарийн дукхаллица",
+  "load_error_title": "Говзар схьаэца ца делира",
+  "retry": "Юхахьажа",
+  "unexpected_error_title": "ГӀалат хили"
 }

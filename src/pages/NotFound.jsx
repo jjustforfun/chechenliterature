@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from '@/hooks/useTranslation';
 import { buildPageTitle, setPageMeta } from '@/utils/pageMeta';
-import Button from '@/components/ui/Button';
+import '@/components/ui/Button.css';
 import './NotFound.css';
 
 export default function NotFound() {
@@ -21,8 +21,8 @@ export default function NotFound() {
     <div className="not-found">
       <span className="not-found__code">404</span>
       <h1 className="not-found__title">{t('page_not_found')}</h1>
-      <Link to="/">
-        <Button variant="primary">{t('go_home')}</Button>
+      <Link to="/" className="btn btn--primary btn--md">
+        {t('go_home')}
       </Link>
     </div>
   );

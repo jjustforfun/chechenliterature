@@ -59,5 +59,8 @@
   "font_size_increase": "Увеличить шрифт",
   "random_work": "Случайное произведение",
   "authors_count_label": "авторов",
-  "sort_by_works_count": "По числу произведений"
+  "sort_by_works_count": "По числу произведений",
+  "load_error_title": "Не удалось загрузить произведение",
+  "retry": "Повторить",
+  "unexpected_error_title": "Произошла ошибка"
 }

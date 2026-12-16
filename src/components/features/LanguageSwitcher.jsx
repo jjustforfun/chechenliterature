@@ -30,6 +30,7 @@ const LanguageSwitcher = () => {
       {availableLangs.map((lang) => (
         <button
           key={lang}
+          type="button"
           className={`lang-btn ${language === lang ? 'lang-btn--active' : ''}`}
           onClick={() => setLanguage(lang)}
         >

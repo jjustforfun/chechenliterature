@@ -87,6 +87,12 @@ def main():
         file_hits = 0
         for work in works[name]:
             for field, lang, text in iter_values(work):
+                if SMALL_PALOCHKA in text:
+                    problems.append(f"U+04CF present : {name}.json {work['id']} {field}")
+                if lang in NON_CE_LANGS:
+                    if PALOCHKA in text:
+                        problems.append(f"palotchka dans un texte {lang} : {name}.json {work['id']} {field}")
+                    continue
                 hits, ambiguous = find_substitutes(text)
                 for char, context in hits:
                     print(f"{name}.json | {work['id']} | {field} | {context} | {PALOCHKA} | {char}")
@@ -94,10 +100,6 @@ def main():
                 for char, context in ambiguous:
                     print(f"# AMBIGU ecarte : {name}.json | {work['id']} | {field} | {char} | {context}")
                     ambiguous_total += 1
-                if SMALL_PALOCHKA in text:
-                    problems.append(f"U+04CF present : {name}.json {work['id']} {field}")
-                if lang in NON_CE_LANGS and PALOCHKA in text:
-                    problems.append(f"palotchka dans un texte {lang} : {name}.json {work['id']} {field}")
         hits_total += file_hits
         print(f"-- total {name}.json : {file_hits} substituts residuels")
     print(f"TOTAL substituts residuels : {hits_total} | cas ambigus ecartes : {ambiguous_total}")

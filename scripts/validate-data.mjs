@@ -15,6 +15,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { isSafeAuthorSegment, isSafeHttpUrl, isValidWorkId } from '../src/utils/urlValidation.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, '../src/data');
@@ -44,12 +45,18 @@ function checkFullFile(name, works, seenIds) {
     const where = `${name}[${i}] (id=${w?.id ?? '?'})`;
     if (!w.id || typeof w.id !== 'string') errors.push(`${where}: "id" manquant ou non-string`);
     else {
+      if (!isValidWorkId(w.id)) {
+        errors.push(`${where}: "id" invalide "${w.id}" (attendu /^[a-z0-9-]+$/)`);
+      }
       if (seenIds.has(w.id)) errors.push(`${where}: id dupliqué "${w.id}"`);
       seenIds.set(w.id, name);
     }
     if (!TYPES.includes(w.type))
       errors.push(`${where}: "type" invalide (${JSON.stringify(w.type)})`);
     if (!w.author || typeof w.author !== 'string') errors.push(`${where}: "author" manquant`);
+    else if (!isSafeAuthorSegment(w.author)) {
+      errors.push(`${where}: "author" invalide pour URL/chemin (${JSON.stringify(w.author)})`);
+    }
     for (const f of ['title', 'text', 'text_preview']) {
       if (!w[f] || typeof w[f] !== 'object') {
         errors.push(`${where}: "${f}" manquant ou non-objet`);
@@ -90,8 +97,10 @@ function checkFullFile(name, works, seenIds) {
               );
             return;
           }
-          if (!l?.url || typeof l.url !== 'string' || !l.url.trim()) {
-            errors.push(`${where}: external_links[${j}].url manquant`);
+          if (!isSafeHttpUrl(l?.url)) {
+            errors.push(
+              `${where}: external_links[${j}].url invalide (http/https requis: ${JSON.stringify(l?.url)})`
+            );
           } else if (/placeholder|example\.com|xxx/i.test(l.url)) {
             errors.push(`${where}: external_links[${j}].url est un placeholder (${l.url})`);
           }
