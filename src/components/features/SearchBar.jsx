@@ -42,8 +42,12 @@ const SearchBar = ({
   const selectedContentLanguage = contentLanguage || language;
 
   useEffect(() => {
+    if (showAllTags) return;
     const el = tagsRef.current;
-    if (el) setTagsOverflow(el.scrollHeight > el.clientHeight + 1);
+    if (el) {
+      const overflows = el.scrollHeight > el.clientHeight + 1;
+      setTagsOverflow((prev) => (prev === overflows ? prev : overflows));
+    }
   }, [allTags, showAllTags]);
 
   const handleTypeChange = (type) => {

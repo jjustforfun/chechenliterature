@@ -15,6 +15,7 @@ const nodeGlobals = {
   setTimeout: 'readonly',
   clearTimeout: 'readonly',
   URL: 'readonly',
+  URLSearchParams: 'readonly',
 };
 
 export default [

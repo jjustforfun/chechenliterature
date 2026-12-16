@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   createSearchIndex,
@@ -15,9 +15,36 @@ const VALID_TYPES = ['all', 'poem', 'song', 'prose'];
 const VALID_SORTS = ['date', 'language', 'alphabetical', 'author'];
 const VALID_LANGS = [...CONTENT_LANGUAGES, 'all'];
 
+export function parseSearchState(searchParams, defaultContentLanguage) {
+  const urlQuery = searchParams.get('q') || '';
+  const urlType = searchParams.get('type');
+  const urlSort = searchParams.get('sort');
+  const urlLang = searchParams.get('lang');
+  const urlTags = Array.from(
+    new Set(
+      [...searchParams.getAll('tag'), ...(searchParams.get('tags')?.split(',') || [])]
+        .map((t) => t.trim())
+        .filter(Boolean)
+    )
+  );
+
+  return {
+    debouncedQuery: urlQuery,
+    filters: {
+      type: VALID_TYPES.includes(urlType) ? urlType : 'all',
+      tags: urlTags,
+    },
+    sortBy: VALID_SORTS.includes(urlSort) ? urlSort : 'date',
+    contentLanguage: VALID_LANGS.includes(urlLang) ? urlLang : defaultContentLanguage,
+  };
+}
+
 /**
  * Custom search hook with language-aware content filtering, debounced text
  * search, type/tag filters, sorting, and URL query parameter synchronization.
+ *
+ * URL searchParams are the single source of truth for filters/sort/lang/q;
+ * only the live typing buffer (`query`) lives in local state for debouncing.
  *
  * @param {Array} works - Array of literary work objects (from index.json)
  * @returns {Object} Search state and setters
@@ -30,106 +57,123 @@ export function useSearch(works) {
     [works, language]
   );
 
-  const [query, setQuery] = useState(() => searchParams.get('q') || '');
-  const [debouncedQuery, setDebouncedQuery] = useState(() => searchParams.get('q') || '');
+  const { debouncedQuery, filters, sortBy, contentLanguage } = useMemo(
+    () => parseSearchState(searchParams, defaultContentLanguage),
+    [searchParams, defaultContentLanguage]
+  );
 
-  const [contentLanguage, setContentLanguage] = useState(() => {
-    const urlLang = searchParams.get('lang');
-    return VALID_LANGS.includes(urlLang) ? urlLang : defaultContentLanguage;
-  });
-
-  const [filters, setFilters] = useState(() => {
-    const urlType = searchParams.get('type');
-    const urlTags = [...searchParams.getAll('tag'), ...(searchParams.get('tags')?.split(',') || [])]
-      .map((t) => t.trim())
-      .filter(Boolean);
-    return {
-      type: VALID_TYPES.includes(urlType) ? urlType : 'all',
-      tags: Array.from(new Set(urlTags)),
-    };
-  });
-
-  const [sortBy, setSortBy] = useState(() => {
-    const urlSort = searchParams.get('sort');
-    return VALID_SORTS.includes(urlSort) ? urlSort : 'date';
-  });
-
-  const timerRef = useRef(null);
+  const [query, setQuery] = useState(debouncedQuery);
   const prevLanguageRef = useRef(language);
-  const searchKey = searchParams.toString();
+  const prevUrlQueryRef = useRef(debouncedQuery);
 
-  // When the interface language changes, pick the matching default again
+  // When the interface language changes, reset any explicit ?lang= override so
+  // contentLanguage falls back to the new default without echoing back to URL.
   useEffect(() => {
-    if (prevLanguageRef.current !== language) {
-      prevLanguageRef.current = language;
-      setContentLanguage(getDefaultContentLanguage(works, language));
-    }
-  }, [language, works]);
-
-  // Sync state when URL changes externally (e.g., clicking a tag link or browser back/forward)
-  useEffect(() => {
-    const urlQuery = searchParams.get('q') || '';
-    const urlType = searchParams.get('type');
-    const urlSort = searchParams.get('sort');
-    const urlLang = searchParams.get('lang');
-    const urlTags = Array.from(
-      new Set(
-        [...searchParams.getAll('tag'), ...(searchParams.get('tags')?.split(',') || [])]
-          .map((t) => t.trim())
-          .filter(Boolean)
-      )
+    if (prevLanguageRef.current === language) return;
+    prevLanguageRef.current = language;
+    if (!searchParams.has('lang')) return;
+    setSearchParams(
+      (prev) => {
+        if (!prev.has('lang')) return prev;
+        const next = new URLSearchParams(prev);
+        next.delete('lang');
+        return next;
+      },
+      { replace: true }
     );
+  }, [language, searchParams, setSearchParams]);
 
-    setQuery((prev) => (prev === urlQuery ? prev : urlQuery));
-    setDebouncedQuery((prev) => (prev === urlQuery ? prev : urlQuery));
-    setFilters((prev) => {
-      const nextType = VALID_TYPES.includes(urlType) ? urlType : 'all';
-      if (prev.type === nextType && JSON.stringify(prev.tags) === JSON.stringify(urlTags)) {
-        return prev;
-      }
-      return { type: nextType, tags: urlTags };
-    });
-    setSortBy((prev) => {
-      const nextSort = VALID_SORTS.includes(urlSort) ? urlSort : 'date';
-      return prev === nextSort ? prev : nextSort;
-    });
-    setContentLanguage((prev) => {
-      const nextLang = VALID_LANGS.includes(urlLang) ? urlLang : defaultContentLanguage;
-      return prev === nextLang ? prev : nextLang;
-    });
-  }, [searchKey, defaultContentLanguage]);
-
-  // Debounce the search query (300ms)
+  // Sync the input buffer when URL ?q= changes externally (tag links, back/forward)
   useEffect(() => {
-    timerRef.current = setTimeout(() => {
-      setDebouncedQuery(query);
+    if (prevUrlQueryRef.current !== debouncedQuery) {
+      prevUrlQueryRef.current = debouncedQuery;
+      setQuery(debouncedQuery);
+    }
+  }, [debouncedQuery]);
+
+  // Debounce typing (300ms) before committing ?q= to URL searchParams
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (trimmed === debouncedQuery.trim()) return undefined;
+    const timer = setTimeout(() => {
+      prevUrlQueryRef.current = trimmed;
+      setSearchParams(
+        (prev) => {
+          const currentQ = (prev.get('q') || '').trim();
+          if (currentQ === trimmed) return prev;
+          const next = new URLSearchParams(prev);
+          if (trimmed) next.set('q', trimmed);
+          else next.delete('q');
+          return next;
+        },
+        { replace: true }
+      );
     }, 300);
-    return () => clearTimeout(timerRef.current);
-  }, [query]);
+    return () => clearTimeout(timer);
+  }, [query, debouncedQuery, setSearchParams]);
 
-  // Write state changes back to URL search params
-  useEffect(() => {
-    const nextParams = {};
-    if (debouncedQuery.trim()) nextParams.q = debouncedQuery.trim();
-    if (filters.type && filters.type !== 'all') nextParams.type = filters.type;
-    if (filters.tags?.length > 0) nextParams.tag = filters.tags;
-    if (sortBy && sortBy !== 'date') nextParams.sort = sortBy;
-    if (contentLanguage && contentLanguage !== defaultContentLanguage) {
-      nextParams.lang = contentLanguage;
-    }
+  const setFilters = useCallback(
+    (updater) => {
+      setSearchParams(
+        (prev) => {
+          const current = parseSearchState(prev, defaultContentLanguage).filters;
+          const nextFilters = typeof updater === 'function' ? updater(current) : updater;
+          const next = new URLSearchParams(prev);
+          next.delete('type');
+          next.delete('tag');
+          next.delete('tags');
+          if (
+            nextFilters?.type &&
+            VALID_TYPES.includes(nextFilters.type) &&
+            nextFilters.type !== 'all'
+          ) {
+            next.set('type', nextFilters.type);
+          }
+          const cleanTags = Array.from(
+            new Set((nextFilters?.tags || []).map((t) => String(t).trim()).filter(Boolean))
+          );
+          for (const tag of cleanTags) {
+            next.append('tag', tag);
+          }
+          return next.toString() === prev.toString() ? prev : next;
+        },
+        { replace: true }
+      );
+    },
+    [defaultContentLanguage, setSearchParams]
+  );
 
-    const currentSnapshot = JSON.stringify({
-      q: searchParams.get('q') || undefined,
-      type: searchParams.get('type') || undefined,
-      tag: searchParams.getAll('tag').length ? searchParams.getAll('tag') : undefined,
-      sort: searchParams.get('sort') || undefined,
-      lang: searchParams.get('lang') || undefined,
-    });
+  const setSortBy = useCallback(
+    (nextSort) => {
+      const resolved = VALID_SORTS.includes(nextSort) ? nextSort : 'date';
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (resolved === 'date') next.delete('sort');
+          else next.set('sort', resolved);
+          return next.toString() === prev.toString() ? prev : next;
+        },
+        { replace: true }
+      );
+    },
+    [setSearchParams]
+  );
 
-    if (JSON.stringify(nextParams) !== currentSnapshot) {
-      setSearchParams(nextParams, { replace: true });
-    }
-  }, [debouncedQuery, filters, sortBy, contentLanguage, defaultContentLanguage, setSearchParams]);
+  const setContentLanguage = useCallback(
+    (nextLang) => {
+      const resolved = VALID_LANGS.includes(nextLang) ? nextLang : defaultContentLanguage;
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (resolved === defaultContentLanguage) next.delete('lang');
+          else next.set('lang', resolved);
+          return next.toString() === prev.toString() ? prev : next;
+        },
+        { replace: true }
+      );
+    },
+    [defaultContentLanguage, setSearchParams]
+  );
 
   const contentWorks = useMemo(
     () => filterByContentLanguage(works, contentLanguage),
