@@ -6,9 +6,9 @@
 
 ## Archive Overview
 
-- **Total works**: 679 (436 poems, 205 songs/illesh, 38 prose works)
-- **Full-text language coverage**: Chechen (`ce`: 532), Russian (`ru`: 143), English (`en`: 57), French (`fr`: 61)
-- **Named authors**: 86 Chechen poets and writers, plus 218 traditional Chechen folklore works (`Халкъан`)
+- **Total works**: 799 (478 poems, 283 songs/illesh, 38 prose works)
+- **Full-text language coverage**: Chechen (`ce`: 652), Russian (`ru`: 143), English (`en`: 57), French (`fr`: 61)
+- **Named authors**: 90 Chechen poets and writers, plus 292 traditional Chechen folklore works (`Халкъан`)
 - **Full catalog for LLMs**: [llms-full.txt](https://noxchiindosh.vercel.app/llms-full.txt)
 - **XML Sitemap**: [sitemap.xml](https://noxchiindosh.vercel.app/sitemap.xml)
 
