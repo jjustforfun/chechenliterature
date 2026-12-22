@@ -15723,5 +15723,2818 @@
       "ce"
     ],
     "date_added": "2026-12-06"
+  },
+  {
+    "id": "khasarov-sharani-nana-mokhk",
+    "type": "poem",
+    "title": {
+      "ce": "Нана-мохк",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "даймохк",
+      "лаьмнаш",
+      "лирика"
+    ],
+    "text_preview": {
+      "ce": "Туьйранехь дуьйцучех терра / Хиш хьаьвди, бердаш гатделла."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-yovkho",
+    "type": "poem",
+    "title": {
+      "ce": "Йовхо",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "йовхо",
+      "ирс"
+    ],
+    "text_preview": {
+      "ce": "Маттана говзалла иэшна. / Ирс долчча хьаьдда бах ирс."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-shun-marzo-yotsush",
+    "type": "poem",
+    "title": {
+      "ce": "Шун марзо йоцуш",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "дахар",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "ХӀора шаро совгӀатна вайна / КӀайн Ӏа, бӀаьсте, аьхке, гуьйре ло."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-kiant",
+    "type": "poem",
+    "title": {
+      "ce": "КӀант",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "кӀант"
+    ],
+    "text_preview": {
+      "ce": "КӀант дика хилар ду - ден, ненан сий. / Дика кӀант - седа бу цаьршинна богуш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-dakhar",
+    "type": "poem",
+    "title": {
+      "ce": "Дахар",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "дахар"
+    ],
+    "text_preview": {
+      "ce": "Дахаро аганахь техкаво. / Хьоьсту стаг шен - шен цу замано."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-duenenan-bala",
+    "type": "poem",
+    "title": {
+      "ce": "Дуьненан бала",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "бала",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Дукха ду дуьненчохь хуьлуш дерш хӀинца: / Йочано хӀордан дегӀ ластийна ирча;"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-so-khillera-gialatvaella",
+    "type": "poem",
+    "title": {
+      "ce": "Со хиллера гӀалатваьлла",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "ойла",
+      "дахар"
+    ],
+    "text_preview": {
+      "ce": "Ца хаьара стенна оьшу товха. / ХӀунда оьшу дагна доттагӀа."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-zaza-khilla-vaga-vollu",
+    "type": "poem",
+    "title": {
+      "ce": "Заза хилла вага воллу",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Ялта лучу ялтин буьртиго / Адамашна хаза эшарш лоькху."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-biaste-yolush",
+    "type": "poem",
+    "title": {
+      "ce": "БӀаьсте йолуш",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "бӀаьсте",
+      "Ӏалам"
+    ],
+    "text_preview": {
+      "ce": "Гинчунна цергех хи доккхуш / Шен арсаш ирдеш бу нитт."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-so-zhima-duene-du",
+    "type": "poem",
+    "title": {
+      "ce": "Со жима дуьне ду…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "ойла",
+      "маршо"
+    ],
+    "text_preview": {
+      "ce": "Со жима дуьне ду дуьненчохь, / ГӀайре ю дахаран хӀорда чохь."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-beralla",
+    "type": "poem",
+    "title": {
+      "ce": "Бералла",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "бералла",
+      "ирс"
+    ],
+    "text_preview": {
+      "ce": "Хуьлура сол а сов йогуш / Бералла сан - деган гӀан"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-sayn-denoshka",
+    "type": "poem",
+    "title": {
+      "ce": "Сайн деношка",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "дахар"
+    ],
+    "text_preview": {
+      "ce": "Хаза-м дай шу, хӀай сан денош, / Марзо, къахьо дагчу Ӏенош."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-suyrenan-illi",
+    "type": "poem",
+    "title": {
+      "ce": "Суьйренан илли",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "Ӏалам",
+      "даймохк"
+    ],
+    "text_preview": {
+      "ce": "И шен илли аьлла ели стигла. / Сох хьаьрччинчохь йисси цуьнан цӀе."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "suleymanov-yusup-dekkhar",
+    "type": "poem",
+    "title": {
+      "ce": "Декхар",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Сулейманов Юсуп",
+    "tags": [
+      "лирика",
+      "дог",
+      "даймохк"
+    ],
+    "text_preview": {
+      "ce": "Цу ножан декхар ду, гӀад чӀогӀа техкаш, / Лулара и синтарш мох-дарцах лардар."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "suleymanov-yusup-shen-duekha-vekhachuenga",
+    "type": "poem",
+    "title": {
+      "ce": "Шен дуьхьа вехачуьнга",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Сулейманов Юсуп",
+    "tags": [
+      "лирика",
+      "халкъ",
+      "хьехам"
+    ],
+    "text_preview": {
+      "ce": "Адамийн хьашташна къахьега хӀуьттуш. / Йоккхачу говзаллехь гӀаланаш юттуш."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "suleymanov-yusup-shovdanan-dozallash",
+    "type": "poem",
+    "title": {
+      "ce": "Шовданан дозаллаш (басня)",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Сулейманов Юсуп",
+    "tags": [
+      "сатира",
+      "шовда",
+      "лаьмнаш"
+    ],
+    "text_preview": {
+      "ce": "\"Со, - бохуш, кхиссалуш / Еш чолхе гӀовгӀа,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "suleymanov-yusup-tiulgan-diytsar",
+    "type": "poem",
+    "title": {
+      "ce": "ТӀулган дийцар",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Сулейманов Юсуп",
+    "tags": [
+      "лирика",
+      "дахар",
+      "ойла",
+      "истори"
+    ],
+    "text_preview": {
+      "ce": "ТӀулг бара цкъа айлуш, тӀаккха чулахлуш, / И хьоьстуш керчара ламанан хи."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "suleymanov-yusup-dage",
+    "type": "poem",
+    "title": {
+      "ce": "Даге",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Сулейманов Юсуп",
+    "tags": [
+      "лирика",
+      "дог",
+      "хьехам"
+    ],
+    "text_preview": {
+      "ce": "ДуьххьалдӀа аьттуна со къежо гӀерташ, / Сан некхах эрна ма леталахь, дог."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "suleymanov-yusup-koelame",
+    "type": "poem",
+    "title": {
+      "ce": "Къоламе",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Сулейманов Юсуп",
+    "tags": [
+      "лирика",
+      "халкъ"
+    ],
+    "text_preview": {
+      "ce": "Шарша, сан къолам, хьо шарша / Кхуллучу хӀора а дашца,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-dakhare",
+    "type": "poem",
+    "title": {
+      "ce": "Дахаре",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "дахар"
+    ],
+    "text_preview": {
+      "ce": "Тхов боцчу цӀа чохь суо кхиарна, / ЦӀе ялан Ӏеминчех хиларна"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-dakharo-dika-skhalush",
+    "type": "poem",
+    "title": {
+      "ce": "Дахаро дика схьалуш…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "дахар",
+      "доттагӀалла"
+    ],
+    "text_preview": {
+      "ce": "Дахаро дика схьалуш / Диканийн гунашна тӀера,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-duene-duene-dolchu-khenakh",
+    "type": "poem",
+    "title": {
+      "ce": "Дуьне - дуьне долчу хенахь…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "философия",
+      "гӀиллакх"
+    ],
+    "text_preview": {
+      "ce": "Дуьне - дуьне долчу хенахь, / Зама - зама йолчу хенахь"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-kuezga",
+    "type": "poem",
+    "title": {
+      "ce": "Куьзга",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "философия"
+    ],
+    "text_preview": {
+      "ce": "Ма бакъ дац дахаран куьзганчохь вайна гург, / БӀаьргашна оццул и къегарах."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-khazakhetar",
+    "type": "poem",
+    "title": {
+      "ce": "Хазахетар",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "бӀаьсте",
+      "ирс"
+    ],
+    "text_preview": {
+      "ce": "Хаз-хазчу эшарийн / Мукъамашца яьржина,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-gialat",
+    "type": "poem",
+    "title": {
+      "ce": "ГӀалат",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "дахар",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Кху дахаро, мехах тарлой, / Текхадо вайн денойн тай."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-duene-dukhush",
+    "type": "poem",
+    "title": {
+      "ce": "Дуьне духуш",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "тӀом",
+      "нана"
+    ],
+    "text_preview": {
+      "ce": "Суна моьттура дуьне духуш / Стигла чу йоьлху."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-ma-dakkhiy-khili-vay",
+    "type": "poem",
+    "title": {
+      "ce": "Ма даккхий хили вай",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "халкъ",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Ма даккхий хили вай, / Ма даккхий хили?!"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-ircha-illi",
+    "type": "poem",
+    "title": {
+      "ce": "Ирча илли",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "тӀом",
+      "Ӏожалла"
+    ],
+    "text_preview": {
+      "ce": "Дикчу нехан / Вонан дакъа кхочуш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-so",
+    "type": "poem",
+    "title": {
+      "ce": "Со",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "философия",
+      "серло"
+    ],
+    "text_preview": {
+      "ce": "Со цӀеран чӀурам бу богуш, / Мел багарх баьгна ца болуш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-dika-dosh",
+    "type": "poem",
+    "title": {
+      "ce": "Дика дош",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "бала",
+      "серло"
+    ],
+    "text_preview": {
+      "ce": "Со вогуш ву шуна / ЦӀе летта вогуш"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "khasarov-sharani-tskha-yovkho",
+    "type": "poem",
+    "title": {
+      "ce": "Цхьа йовхо",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "ШаӀрани Хасаров",
+    "tags": [
+      "лирика",
+      "безам",
+      "йовхо"
+    ],
+    "text_preview": {
+      "ce": "Адамаш гергардан аьлла / Цхьа йовхо дуьненчу яьлла."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "gatsaev-konakhashka",
+    "type": "poem",
+    "title": {
+      "ce": "Къонахашка",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "СаьӀид Гацаев",
+    "tags": [
+      "къонахалла",
+      "гӀиллакх",
+      "нохчий"
+    ],
+    "text_preview": {
+      "ce": "Къонахий, къонахий, / Стогалла ма йохка,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "gatsaev-butt-diatiyna",
+    "type": "poem",
+    "title": {
+      "ce": "Бутт дӀатийна…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "СаьӀид Гацаев",
+    "tags": [
+      "Ӏалам",
+      "Ӏуьйре",
+      "лирика"
+    ],
+    "text_preview": {
+      "ce": "Бутт дӀатийна, гӀийла техкаш, / Хьаннийн сенчу аганахь."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "gatsaev-nenera-kekhat",
+    "type": "poem",
+    "title": {
+      "ce": "Ненера кехат",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "СаьӀид Гацаев",
+    "tags": [
+      "нана",
+      "сагатдалар",
+      "бӀаьсте"
+    ],
+    "text_preview": {
+      "ce": "Сан ма чӀогӀа сагатделла хьуна. / ХӀун деш ву хьо? Муха веха, Ӏа?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "gatsaev-tskhaa-velosh-yogiu-kho",
+    "type": "poem",
+    "title": {
+      "ce": "Цхьаъ велош йогӀу хьо…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "СаьӀид Гацаев",
+    "tags": [
+      "бӀаьсте",
+      "лирика",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Цхьаъ велош йогӀу хьо, / Цхьаъ велхош йогӀу хьо,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "gatsaev-iuyre",
+    "type": "poem",
+    "title": {
+      "ce": "Ӏуьйре",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "СаьӀид Гацаев",
+    "tags": [
+      "Ӏуьйре",
+      "бӀаьсте",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "БӀаьсте кхечи, – хезий хьуна? – / БӀаьсте кхечи сийна схьа,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "gatsaev-kho-khene-diavakha",
+    "type": "poem",
+    "title": {
+      "ce": "Хьо хене дӀаваха…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "СаьӀид Гацаев",
+    "tags": [
+      "дахар",
+      "зама",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Хьо хене дӀаваха, / Къаналла тӀееа,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "gatsaev-kho-san-merza-nana",
+    "type": "poem",
+    "title": {
+      "ce": "Хьо, сан мерза нана",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "СаьӀид Гацаев",
+    "tags": [
+      "нана",
+      "дахар"
+    ],
+    "text_preview": {
+      "ce": "Хьо, сан мерза нана, / Хьо, сан деган шовкъ,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "gatsaev-stogalla",
+    "type": "poem",
+    "title": {
+      "ce": "Стогалла",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "СаьӀид Гацаев",
+    "tags": [
+      "гӀиллакх",
+      "къонахалла",
+      "къинхетам"
+    ],
+    "text_preview": {
+      "ce": "Садайна. Юрт тийна йижна. / Беттаса ган хезехь дац,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "gatsaev-khaza-khuelu",
+    "type": "poem",
+    "title": {
+      "ce": "Хаза хуьлу…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "СаьӀид Гацаев",
+    "tags": [
+      "дахар",
+      "ойла",
+      "лирика"
+    ],
+    "text_preview": {
+      "ce": "Хаза хуьлу, нуьре лестий, / Заза даьлла мерза хан…"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "nazhaev-kiayn-khasha",
+    "type": "poem",
+    "title": {
+      "ce": "КӀайн хьаша",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Ахьмад Нажаев",
+    "tags": [
+      "Ӏа",
+      "Ӏалам",
+      "бераш"
+    ],
+    "text_preview": {
+      "ce": "Цу шакарийн цӀогӀанца, чехкачу боларца, / КӀайн хьаша схьавалош, мох хьийза дарцаца,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "ayskhanov-shamsuddin-orga",
+    "type": "poem",
+    "title": {
+      "ce": "Орга",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Шамсуддин Айсханов",
+    "tags": [
+      "Ӏалам",
+      "лаьмнаш",
+      "къинхьегам"
+    ],
+    "text_preview": {
+      "ce": "Баш лекхачу ламанех буьрса схьадуьйлуш, / Аренга мел дели стамделла догӀуш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-04-uyre-khaza-yogu-alcha",
+    "type": "song",
+    "title": {
+      "ce": "Ӏуьйре хаза йогӀу аьлча…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Ӏуьйре хаза йогӀу аьлча, / Суьйре хаза йогӀу аьлча,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-05-khu-khazchu-suyreno-ma",
+    "type": "song",
+    "title": {
+      "ce": "Кху хазчу суьйрено ма ойла йойту…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Кху хазчу суьйрено ма ойла йойту, / Кху хазчу Ӏуьйрено ма ойла йойту,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-12-uyre-yogu-kho-gan",
+    "type": "song",
+    "title": {
+      "ce": "Ӏуьйре йогӀу хьо ган лууш…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Ӏуьйре йогӀу хьо ган лууш, / Суьйре йогӀу хьо ган лууш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-14-battalush-bu-san-kiyra",
+    "type": "song",
+    "title": {
+      "ce": "Батталуш бу сан кийра…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "нана"
+    ],
+    "text_preview": {
+      "ce": "Батталуш бу сан кийра, / Кхардалуш бу сан кийра..."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-15-vezachunga",
+    "type": "song",
+    "title": {
+      "ce": "Везачуьнга",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "ХӀун бакъо яра сан / Хьо везавала?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-18-skhakheta-malkh-skhakhetale",
+    "type": "song",
+    "title": {
+      "ce": "Схьакхета малх схьакхетале…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Схьакхета малх схьакхетале, / ДӀабузу малх дӀабузале,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-19-soga-khan-yisha-khila",
+    "type": "song",
+    "title": {
+      "ce": "Соьга хьан йиша хила боху…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "къастар"
+    ],
+    "text_preview": {
+      "ce": "Соьга хьан йиша хила боху, / Хьоьга сан ваша хила боху,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-20-khu-suyreno-oyla-yoytu",
+    "type": "song",
+    "title": {
+      "ce": "Кху суьйрено ойла йойту…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Кху суьйрено ойла йойту, / Кху Ӏуьйрено ойла йойту,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-21-kho-san-khir-vats",
+    "type": "song",
+    "title": {
+      "ce": "Хьо сан хир вац бохучара…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Хьо сан хир вац бохучара, / Со хьан хир яц бохучара"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-22-sikha-ma-lokha-shiyla",
+    "type": "song",
+    "title": {
+      "ce": "Сиха ма лохьа, шийла шовда…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "къастар"
+    ],
+    "text_preview": {
+      "ce": "Сиха ма лохьа, шийла шовда, / Сан хьо иэца дог ца догӀу."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-23-tskha-dasho-chug-yariy",
+    "type": "song",
+    "title": {
+      "ce": "Цхьа дашо чӀуг ярий са-ма…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "нана",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Цхьа дашо чӀуг ярий са-ма, / Йинчу нанас билгалъяьккхина,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-24-suna-tskha-khuma-khezna",
+    "type": "song",
+    "title": {
+      "ce": "Суна цхьа хӀума хезна, кӀорни…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Суна цхьа хӀума хезна, кӀорни, / Суна хезнарг бакъ дуй-теша?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-25-san-korni-daynera-mama",
+    "type": "song",
+    "title": {
+      "ce": "Сан кӀорни дайнера, мама…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Сан кӀорни дайнера, мама, / И суна карийра, мама,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-26-busa-batte-tsa-khozhuytu",
+    "type": "song",
+    "title": {
+      "ce": "Буса батте ца хьожуьйту…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "нана"
+    ],
+    "text_preview": {
+      "ce": "Буса батте ца хьожуьйту, / Дийнахь малхе ца хьожуьйту,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-27-sakhulu-seda-serlabuylu",
+    "type": "song",
+    "title": {
+      "ce": "Сахуьлу седа серлабуьйлу…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Сахуьлу седа серлабуьйлу, / И чухчухьера делкъеюьйлу,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-28-khan-nakhana-nus-ezar",
+    "type": "song",
+    "title": {
+      "ce": "Хьан нахана нус езар ю…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "къастар"
+    ],
+    "text_preview": {
+      "ce": "Хьан нахана нус езар ю, / Сан нахана новц везар ву,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-30-stiglakhula-kema-dodu",
+    "type": "song",
+    "title": {
+      "ce": "Стиглахула кема доьду…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Стиглахула кема доьду, / Лаьттахула машен лела,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-31-doga-dogu-latto-khuda",
+    "type": "song",
+    "title": {
+      "ce": "ДогӀа догӀу - латто худа…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "ДогӀа догӀу - латто худа, / Хи дӀадоьду - тӀулгаш дуьсу,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-33-dagtsa-nina-chago-yara",
+    "type": "song",
+    "title": {
+      "ce": "Дагца нина чӀагӀо яра сан…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Дагца нина чӀагӀо яра сан, / Зуда йолу кӀант тӀе ца хьовзо,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-34-va-korni-yuyr-yu",
+    "type": "song",
+    "title": {
+      "ce": "Ва кӀорни, юьйр ю боху…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Ва кӀорни, юьйр ю боху, / Хьоьга ягӀахь шайн яц боху."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-35-akh-kho-belkhe-vogu",
+    "type": "song",
+    "title": {
+      "ce": "Ахь хьо белхе вогӀу аьлла…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Ахь хьо белхе вогӀу аьлла, / Соьга ларве ахьа аьлла,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-36-batto-m-tsa-bokhiy",
+    "type": "song",
+    "title": {
+      "ce": "Батто-м ца бохий хьо сан ваций…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Батто-м ца бохий хьо сан ваций, / Малхо-м ца бохий со хьан яций,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-bezaman-eshar-37-siyna-stigal-ma-seneli",
+    "type": "song",
+    "title": {
+      "ce": "Сийна стигал ма сенъели…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "къастар",
+      "нана"
+    ],
+    "text_preview": {
+      "ce": "Сийна стигал ма сенъели, / Ӏаьржа латта ма Ӏарждели,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-03-suyre-yokho-vollariy-kho",
+    "type": "song",
+    "title": {
+      "ce": "Суьйре йохо волларий хьо…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Суьйре йохо волларий хьо? / Ӏуьйре йохо волларий хьо?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-04-malkh-skhakhetash-dune-du",
+    "type": "song",
+    "title": {
+      "ce": "Малх схьакхеташ дуьне ду хьо…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "дахар",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Малх схьакхеташ дуьне ду хьо, / И чу бузуш дуьне ду хьо,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-05-ga-doyna-ben-bokhniy",
+    "type": "song",
+    "title": {
+      "ce": "Га дойна, бен боьхний шен-ма…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "нана",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Га дойна, бен боьхний шен-ма, / Цу чуьра кӀорни яйний шен-ма,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-06-tskha-bovkha-mokh-belira",
+    "type": "song",
+    "title": {
+      "ce": "Цхьа бовха мох белира вайна…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Цхьа бовха мох белира вайна, / Цо массо ша башабира,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-10-khu-uyrenakh-ka-ma",
+    "type": "song",
+    "title": {
+      "ce": "Кху Ӏуьйренах къа ма хета…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "нана",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Кху Ӏуьйренах къа ма хета, / Кху суьйренах къа ма хета;"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-12-yikhkina-yuk-tsa-yasti",
+    "type": "song",
+    "title": {
+      "ce": "Йихкина юкъ ца яьсти аш…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "къастар"
+    ],
+    "text_preview": {
+      "ce": "Йихкина юкъ ца яьсти аш? / Когара мачаш ца ехи аш?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-14-vay-so-khun-dina",
+    "type": "song",
+    "title": {
+      "ce": "Вай, со хӀун дина лела еза…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Вай, со хӀун дина лела еза, / Вай, со хӀун дина яха еза?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-17-doga-dogush-lattakh-yulush",
+    "type": "song",
+    "title": {
+      "ce": "ДогӀа догӀуш, лаьттах юлуш…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "ДогӀа догӀуш, лаьттах юлуш, / И дӀатийчи, хьала йолуш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-18-i-lekhi-lamanash",
+    "type": "song",
+    "title": {
+      "ce": "И лекхи ламанаш…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "лаьмнаш"
+    ],
+    "text_preview": {
+      "ce": "И лекхи ламанаш / Шен деши ва хилчи,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-19-bukhara-zuda-ortsakhyala",
+    "type": "song",
+    "title": {
+      "ce": "Бухара зуда, орцахъяла…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Бухара зуда, орцахъяла, / Хьан эмгарна цӀе ма яьлла,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-20-mare-yakha-dogkhillachu-yoa",
+    "type": "song",
+    "title": {
+      "ce": "Маре яха догхиллачу йоӀа лекхна йиш",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Дакъа, дакъа, боху йинчу нанас, / Дадас боху, даьхни цуни ду,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-21-akh-barkalla-oliy-suna",
+    "type": "song",
+    "title": {
+      "ce": "Ахь баркалла олий суна…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "- Ахь баркалла олий суна? / Хьо къинтӀера волий суна?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-23-tskha-chara-khillera",
+    "type": "song",
+    "title": {
+      "ce": "Цхьа чӀара хиллера…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "доьзал"
+    ],
+    "text_preview": {
+      "ce": "Цхьа чӀара хиллера / Хи доцуш кхоьллина,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-24-kho-uyranna-khunda-yolkhu",
+    "type": "song",
+    "title": {
+      "ce": "Хьо Ӏуьйранна хӀунда йоьлху…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "нана",
+      "доьзал",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Хьо Ӏуьйранна хӀунда йоьлху? / Хьо суьйранна хӀунда йоьлху?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-25-va-dada-ma-aliysha",
+    "type": "song",
+    "title": {
+      "ce": "Ва, дада, ма алийша…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "доьзал",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Ва, дада, ма алийша, / Шай дадига ма кхайкхийша -"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-26-so-veshitsa-yolchu-khenakh",
+    "type": "song",
+    "title": {
+      "ce": "Со вешица йолчу хенахь…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "доьзал",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Со вешица йолчу хенахь, / Ваша соьца волчу хенахь."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-27-mokhazar-berdakh-maan-kur",
+    "type": "song",
+    "title": {
+      "ce": "Мокхазар бердах маьӀан кур хьоькхуш…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Мокхазар бердах маьӀан кур хьоькхуш, / Иччархочун тоьпо лацарна кхоьруш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-28-dada-votsush-khilla-tekha",
+    "type": "song",
+    "title": {
+      "ce": "Дада воцуш хилла-техьа со…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "доьзал",
+      "къастар",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Дада воцуш хилла-техьа со, / Нана йоцуш хилла-техьа со."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-29-san-vasha-velakhara",
+    "type": "song",
+    "title": {
+      "ce": "Сан ваша велахьара…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "доьзал",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Сан ваша велахьара, / Вешин йиша елахьара,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-31-vasha-vu-ma-ala",
+    "type": "song",
+    "title": {
+      "ce": "Ваша ву ма ала, йиша ю ма ала…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "доьзал",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Ваша ву ма ала, йиша ю ма ала - / Нанас дена ца йинехь."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-32-as-tskha-khuma-diytsiy",
+    "type": "song",
+    "title": {
+      "ce": "Ас цхьа хӀума дийций шуьга…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "доьзал",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Ас цхьа хӀума дийций шуьга, / Тамашийна доккха хӀума,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-33-tskha-khokhu-khillera-khiyistekh",
+    "type": "song",
+    "title": {
+      "ce": "Цхьа кхокху хиллера, хийистехь ва бекаш…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "нана",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Цхьа кхокху хиллера, хийистехь ва бекаш, / Нахана моьттара, мацалла и бека."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-ier-dakharan-eshar-34-duytsush-duytsu-i-baba",
+    "type": "song",
+    "title": {
+      "ce": "Дуьйцуш-дуьйцу и, баба…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Дуьйцуш-дуьйцу и, баба, / ЖӀаьлин гуй цӀеста ду бохуш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-11-nanas-kantana-lekhna-yish",
+    "type": "song",
+    "title": {
+      "ce": "Нанас кӀантана лекхна йиш",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "нана",
+      "къастар"
+    ],
+    "text_preview": {
+      "ce": "Стиглахула лела-теша, / Лаьттахула лела-теша,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-12-suyre-khanga-khiylar-akha",
+    "type": "song",
+    "title": {
+      "ce": "Суьйре хьаьнга кхийлар ахьа…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "безам",
+      "къастар"
+    ],
+    "text_preview": {
+      "ce": "Суьйре хьаьнга кхийлар ахьа? / Ӏуьйре хьаьнга кхийлар ахьа?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-13-va-siyna-bay-boliy",
+    "type": "song",
+    "title": {
+      "ce": "Ва сийна бай болий-техьа…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "доьзал",
+      "къастар"
+    ],
+    "text_preview": {
+      "ce": "Ва сийна бай болий-техьа, / Бай тӀе зезаг долий-техьа,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-15-dezi-bilet-etsa-yollu",
+    "type": "song",
+    "title": {
+      "ce": "Дези билет эца йоллу…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "къастар",
+      "тӀом"
+    ],
+    "text_preview": {
+      "ce": "- Дези билет эца йоллу, / Со машен тӀе яла йоллу,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-16-siyna-bay-beli-vasha",
+    "type": "song",
+    "title": {
+      "ce": "Сийна бай бели, ваша…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "нана",
+      "къастар",
+      "тӀом"
+    ],
+    "text_preview": {
+      "ce": "Сийна бай бели, ваша, / Бай тӀехь зезаг дели, ваша,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-17-germana-tom-bolabelcha",
+    "type": "song",
+    "title": {
+      "ce": "Германа тӀом болабелча…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "доьзал",
+      "къастар",
+      "тӀом"
+    ],
+    "text_preview": {
+      "ce": "Германа тӀом болабелча, / Тоьпийн тата хаза доьлча,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-20-uyre-yolkhush-eara-vayna",
+    "type": "song",
+    "title": {
+      "ce": "Ӏуьйре йоьлхуш еара вайна…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "даймохк",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Ӏуьйре йоьлхуш еара вайна, / Суьйре йоьлхуш еара вайна,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-21-de-dine-mel-deli",
+    "type": "song",
+    "title": {
+      "ce": "Де-дине мел дели…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Де-дине мел дели, / Машен чехка йоьду."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-26-khalagatta-nanas-vinarg",
+    "type": "song",
+    "title": {
+      "ce": "ХьалагӀатта, нанас винарг…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "нана",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "ХьалагӀатта, нанас винарг, / Хьо вижина хӀунда Ӏуьллу?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-27-uyre-tkhuna-yitslur-yuy",
+    "type": "song",
+    "title": {
+      "ce": "Ӏуьйре тхуна йицлур юй-техьа…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "даймохк"
+    ],
+    "text_preview": {
+      "ce": "Ӏуьйре тхуна йицлур юй-техьа, / Суьйре тхуна йицлур юй-техьа?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-33-siyna-stiglanash-te-khunda",
+    "type": "song",
+    "title": {
+      "ce": "Сийна стигланаш тӀе хӀунда ца йилхи…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "даймохк"
+    ],
+    "text_preview": {
+      "ce": "Сийна стигланаш тӀе хӀунда ца йилхи? / Ӏаьржа латтанаш бух хӀунда ца дийли?"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-36-uyranna-malkh-khetiy-tekha",
+    "type": "song",
+    "title": {
+      "ce": "Ӏуьйранна малх кхетий-техьа…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "даймохк"
+    ],
+    "text_preview": {
+      "ce": "Ӏуьйранна малх кхетий-техьа, / Суьйранна малх бузий-техьа,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-37-ma-dune-dats-vay",
+    "type": "song",
+    "title": {
+      "ce": "Ма дуьне дац вай дууриг…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "ойла"
+    ],
+    "text_preview": {
+      "ce": "Ма дуьне дац вай дууриг, / Ма латта дац вай хьоьшуриг,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-38-lekhchu-loma-khaladuylush",
+    "type": "song",
+    "title": {
+      "ce": "Лекхчу лома хьаладуьйлуш…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "доьзал",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Лекхчу лома хьаладуьйлуш, / Лаьтти буха охьадуьйлуш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-39-san-yalkh-sho-khachale",
+    "type": "song",
+    "title": {
+      "ce": "Сан ялх шо кхачале со цӀийнах ма ели…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "доьзал",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Сан ялх шо кхачале со цӀийнах ма ели, / Шо-шаре далале дех-ненах ма ели,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-40-uyranna-dolkha-kiyrara-dog",
+    "type": "song",
+    "title": {
+      "ce": "Ӏуьйранна доьлха кийрара дог…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Ӏуьйранна доьлха кийрара дог, / Суьйранна доьлха кийрара дог,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-41-yo-dela-yitslur-yuy",
+    "type": "song",
+    "title": {
+      "ce": "Йо дела, йицлур юй-техьа…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "нана"
+    ],
+    "text_preview": {
+      "ce": "Йо дела, йицлур юй-техьа, / Везан дела, йицлур юй-техьа,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-46-shelonna-lamanash-lelkhachu-tsu",
+    "type": "song",
+    "title": {
+      "ce": "Шелонна ламанаш лелхачу цу махкахь…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Шелонна ламанаш лелхачу цу махкахь, / Мацалла акхарой угӀучу цу махкахь,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-47-marsha-ayla-kazakhstan-kho",
+    "type": "song",
+    "title": {
+      "ce": "Марша Ӏайла, Казахстан, хьо",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "даймохк"
+    ],
+    "text_preview": {
+      "ce": "Ӏуьйренаш, шу марша Ӏайла, / Суьйренаш, шу марша Ӏайла,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-49-dagadogiy-shuna-khay-nakh",
+    "type": "song",
+    "title": {
+      "ce": "ДагадогӀий шуна, хӀай нах…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "бала",
+      "истори"
+    ],
+    "text_preview": {
+      "ce": "ДагадогӀий шуна, хӀай нах, / Массара вай лайна хало."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-51-dabokkhuchu-kogakh-khogush",
+    "type": "song",
+    "title": {
+      "ce": "ДӀабоккхучу когах хьоьгуш…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "ДӀабоккхучу когах хьоьгуш, / ДегӀаца лесточу пхьаьрсех хьоьгуш,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-52-san-dog-dolkhu-shi",
+    "type": "song",
+    "title": {
+      "ce": "Сан дог доьлху, ши бӀаьрг боьлху…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "нана",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Сан дог доьлху, ши бӀаьрг боьлху. / Йоьлуш лела дог ца догӀу."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-53-veshakh-yallachu-yishin-yish",
+    "type": "song",
+    "title": {
+      "ce": "Вешах яьллачу йишин йиш",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "доьзал",
+      "бала",
+      "къастар"
+    ],
+    "text_preview": {
+      "ce": "Суьйранна пхиъ долучу хенахь, / Со балхара мукъайолучу хенахь"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-60-suyranna-aravelira-kho",
+    "type": "song",
+    "title": {
+      "ce": "Суьйранна аравелира хьо…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "забаре"
+    ],
+    "text_preview": {
+      "ce": "Суьйранна аравелира хьо, / Шовда мала хӀоьттира хьо."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "ayskhanov-salman-guyre",
+    "type": "song",
+    "title": {
+      "ce": "Гуьйре",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Салман Айсханов",
+    "tags": [
+      "илли",
+      "гуьйре",
+      "Ӏалам"
+    ],
+    "text_preview": {
+      "ce": "Гуьйре, гуьйре, мокха гуьйре! / ТаьӀӀина тӀекхечи хьо."
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "ayskhanov-salman-yezachu-yoie",
+    "type": "song",
+    "title": {
+      "ce": "Езачу йоӀе",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Салман Айсханов",
+    "tags": [
+      "илли",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "«Хьан безам хьоьца бац», – аьлла / Накъостий бехкбаккха боьлча;"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "ayskhanov-salman-san-dog-du",
+    "type": "song",
+    "title": {
+      "ce": "Сан дог ду хьан даге кхийдаш",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Салман Айсханов",
+    "tags": [
+      "илли",
+      "безам"
+    ],
+    "text_preview": {
+      "ce": "Юха а буьйса ю, сов еха буьйса, / Седарчийн тхов кӀелахь тийналла йижна,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-23-chekhka-ma-go-chekhka",
+    "type": "song",
+    "title": {
+      "ce": "Чехка ма гӀо, чехка машен…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Чехка ма гӀо, чехка машен! / Маса ма гӀо, маса машен!"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-24-ekh-tsa-khiytira-mashen",
+    "type": "song",
+    "title": {
+      "ce": "Эхь ца хийтира, машен, хьуна…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Эхь ца хийтира, машен, хьуна, / Бехк ца хийтира, машен, хьуна,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-25-kho-dayakharkh-toiy-mashen",
+    "type": "song",
+    "title": {
+      "ce": "Хьо дӀаяхарх тоьий, машен…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "бала"
+    ],
+    "text_preview": {
+      "ce": "Хьо дӀаяхарх тоьий, машен, / Хьо схьаярах тоьий, машен,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-28-uyre-yukhiyla-khan-stalin",
+    "type": "song",
+    "title": {
+      "ce": "Ӏуьйре юхийла хьан, Сталин…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "даймохк"
+    ],
+    "text_preview": {
+      "ce": "Ӏуьйре юхийла хьан, Сталин, / Суьйре юхийла хьан, Сталин,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
+  },
+  {
+    "id": "folk-soviet-era-42-yizhariyn-dog-delkhosh",
+    "type": "song",
+    "title": {
+      "ce": "Йижарийн дог делхош…",
+      "ru": null,
+      "en": null,
+      "fr": null
+    },
+    "author": "Халкъан",
+    "tags": [
+      "илли",
+      "халкъан",
+      "депортаци",
+      "бала",
+      "даймохк"
+    ],
+    "text_preview": {
+      "ce": "Йижарийн дог делхош, / Йижарех дехи тхо,"
+    },
+    "available_languages": [
+      "ce"
+    ],
+    "date_added": "2026-12-22"
   }
 ]
