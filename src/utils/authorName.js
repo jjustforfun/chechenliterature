@@ -44,6 +44,7 @@ const AUTHOR_NAMES = {
   'Альберт Батукаев': { en: 'Albert Batukayev', fr: 'Albert Batoukayev' },
   'Апти Бисултанов': { en: 'Apti Bisultanov', fr: 'Apti Bissoultanov' },
   'Гайрбекова Маряьм': { en: 'Gairbekova Maryam', fr: 'Gaïrbekova Maryam' },
+  'Гапур Алиев': { en: 'Gapur Aliyev', fr: 'Gapour Aliev' },
   'Асет Халикова': { en: 'Aset Khalikova', fr: 'Asset Khalikova' },
   'Ахмад Сулейманов': { en: 'Akhmad Suleymanov', fr: 'Akhmad Souleymanov' },
   'Ахьмад Нажаев': { en: 'Akhmad Nazhayev', fr: 'Akhmad Najaïev' },
